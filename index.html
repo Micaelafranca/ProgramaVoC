@@ -1,0 +1,3113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Programa VoC · Core Infra Telecom · Globo</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --globo-red: #0050A0;
+  --globo-red-dark: #003D7A;
+  --globo-red-light: #1A6FBF;
+  --globo-red-bg: #EEF4FF;
+  --globo-red-border: #BDD4F5;
+  --bg: #F7F5F0;
+  --white: #FFFFFF;
+  --sidebar-bg: #FAFAF8;
+  --text: #1A1A1A;
+  --text-muted: #6B6B6B;
+  --text-light: #9A9A9A;
+  --border: #E8E4DC;
+  --border-light: #F0EDE6;
+  --sidebar-w: 260px;
+  --header-h: 56px;
+  --accent: var(--globo-red);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+/* ── HEADER ── */
+header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: var(--header-h);
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 28px;
+  z-index: 200;
+}
+.header-logo {
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text);
+}
+.header-logo .globo-dot {
+  width: 22px; height: 22px;
+  background: var(--globo-red);
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.header-logo .globo-dot svg { width: 12px; height: 12px; fill: white; }
+.header-logo span { color: var(--globo-red); }
+.header-nav { display: flex; gap: 6px; }
+.header-nav a {
+  padding: 6px 16px;
+  border-radius: 100px;
+  font-size: 12px;
+  font-weight: 500;
+  text-decoration: none;
+  color: var(--text-muted);
+  transition: all 0.18s;
+  border: 1px solid transparent;
+}
+.header-nav a:hover { background: var(--bg); color: var(--text); }
+.header-nav a.active {
+  background: var(--globo-red);
+  color: white;
+  border-color: var(--globo-red);
+}
+
+/* ── SIDEBAR ── */
+.sidebar {
+  position: fixed;
+  top: var(--header-h);
+  left: 0;
+  width: var(--sidebar-w);
+  height: calc(100vh - var(--header-h));
+  background: var(--sidebar-bg);
+  border-right: 1px solid var(--border);
+  overflow-y: auto;
+  padding: 24px 0 40px;
+  z-index: 100;
+}
+.sidebar-section-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-light);
+  padding: 20px 20px 8px;
+}
+.sidebar-section-label:first-child { padding-top: 0; }
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 20px;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: all 0.15s;
+  cursor: pointer;
+  border-left: 2px solid transparent;
+}
+.sidebar-link:hover { color: var(--text); background: rgba(0,0,0,0.03); }
+.sidebar-link.active {
+  color: var(--globo-red);
+  font-weight: 500;
+  border-left-color: var(--globo-red);
+  background: var(--globo-red-bg);
+}
+.sidebar-link .icon {
+  width: 20px; height: 20px;
+  border-radius: 5px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px;
+  flex-shrink: 0;
+  background: var(--border-light);
+}
+.sidebar-link.active .icon { background: var(--globo-red-bg); }
+
+/* ── MAIN ── */
+main {
+  margin-left: var(--sidebar-w);
+  margin-top: var(--header-h);
+  min-height: calc(100vh - var(--header-h));
+}
+
+/* ── SECTIONS ── */
+.page-section { display: none; padding: 0 0 80px; }
+.page-section.visible { display: block; }
+
+/* ── HERO ── */
+.hero {
+  text-align: center;
+  padding: 80px 60px 64px;
+  position: relative;
+  border-bottom: 1px solid var(--border);
+  background: var(--white);
+}
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--globo-red);
+  color: white;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 5px 14px;
+  border-radius: 100px;
+  margin-bottom: 32px;
+}
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(44px, 6vw, 72px);
+  font-weight: 900;
+  line-height: 1.0;
+  letter-spacing: -0.02em;
+  margin-bottom: 20px;
+  color: var(--text);
+}
+.hero-title .red { color: var(--globo-red); }
+.hero-title .script {
+  font-style: italic;
+  font-weight: 700;
+}
+.hero-sub {
+  font-size: 16px;
+  color: var(--text-muted);
+  max-width: 520px;
+  margin: 0 auto 36px;
+  font-weight: 300;
+  line-height: 1.7;
+}
+.hero-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--globo-red);
+  color: white;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 14px 28px;
+  border-radius: 100px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-decoration: none;
+}
+.hero-cta:hover { background: var(--globo-red-dark); transform: translateY(-1px); }
+.hero-meta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 36px;
+  font-size: 13px;
+  color: var(--text-light);
+}
+.hero-meta strong { color: var(--text); font-weight: 500; }
+.hero-meta .sep { color: var(--border); }
+
+/* ── PARTS GRID ── */
+.parts-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--border);
+  border-top: 1px solid var(--border);
+}
+.part-card {
+  background: var(--white);
+  padding: 32px 36px;
+  cursor: pointer;
+  transition: background 0.18s;
+}
+.part-card:hover { background: var(--bg); }
+.part-eyebrow {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--globo-red);
+  margin-bottom: 10px;
+}
+.part-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.part-desc { font-size: 13px; color: var(--text-muted); line-height: 1.65; margin-bottom: 14px; }
+.part-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+.part-tag {
+  font-size: 11px;
+  padding: 3px 10px;
+  border-radius: 100px;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  background: var(--bg);
+}
+
+/* ── CONTENT SECTIONS ── */
+.content-wrap { padding: 48px 60px; max-width: 840px; }
+
+.section-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.etapa-badge {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--globo-red);
+}
+.etapa-divider { flex: 1; height: 1px; background: var(--border); }
+
+.content-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 12px;
+  line-height: 1.2;
+}
+.content-intro {
+  font-size: 15px;
+  color: var(--text-muted);
+  max-width: 620px;
+  margin-bottom: 36px;
+  font-weight: 300;
+  line-height: 1.75;
+  border-left: 3px solid var(--globo-red);
+  padding-left: 16px;
+}
+
+/* BLOCOS */
+.blocos { display: flex; flex-direction: column; gap: 16px; margin-bottom: 40px; }
+.bloco {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 26px 28px;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.bloco::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 4px; height: 100%;
+  background: var(--globo-red);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.bloco:hover { border-color: var(--globo-red-border); box-shadow: 0 2px 16px rgba(232,0,45,0.06); }
+.bloco:hover::before { opacity: 1; }
+.bloco-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.bloco-num {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-light);
+  margin-bottom: 4px;
+}
+.bloco-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: -0.01em;
+}
+.bloco-period {
+  font-size: 11px;
+  font-weight: 500;
+  padding: 4px 12px;
+  border-radius: 100px;
+  background: var(--globo-red-bg);
+  color: var(--globo-red);
+  border: 1px solid var(--globo-red-border);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.bloco-desc {
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.7;
+  margin-bottom: 16px;
+}
+.outputs { display: flex; flex-wrap: wrap; gap: 6px; }
+.output {
+  font-size: 11px;
+  padding: 4px 12px;
+  border-radius: 8px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+}
+
+/* STATS ROW */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 40px;
+}
+.stat-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+}
+.stat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--globo-red);
+  line-height: 1;
+  margin-bottom: 6px;
+}
+.stat-label { font-size: 12px; color: var(--text-muted); }
+
+/* TIMELINE */
+.timeline { display: flex; flex-direction: column; gap: 0; margin-bottom: 40px; }
+.tl-item {
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  gap: 0;
+}
+.tl-period {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--globo-red);
+  padding: 20px 20px 20px 0;
+  border-right: 1px solid var(--border);
+  text-align: right;
+  letter-spacing: 0.04em;
+}
+.tl-content {
+  padding: 20px 0 20px 24px;
+  position: relative;
+  border-bottom: 1px solid var(--border-light);
+}
+.tl-content::before {
+  content: '';
+  position: absolute;
+  left: -5px; top: 28px;
+  width: 9px; height: 9px;
+  border-radius: 50%;
+  background: var(--globo-red);
+  border: 2px solid var(--white);
+  box-shadow: 0 0 0 1px var(--globo-red);
+}
+.tl-title { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+.tl-desc { font-size: 12px; color: var(--text-muted); }
+.tl-item:last-child .tl-content { border-bottom: none; }
+
+/* SECTION DIVIDER */
+.s-divider {
+  height: 1px;
+  background: var(--border);
+  margin: 40px 0;
+}
+
+/* CALLOUT */
+.callout {
+  background: var(--globo-red-bg);
+  border: 1px solid var(--globo-red-border);
+  border-radius: 12px;
+  padding: 20px 24px;
+  margin: 24px 0;
+  font-size: 14px;
+  color: var(--globo-red-dark);
+  line-height: 1.65;
+}
+.callout strong { font-weight: 600; }
+
+/* BOTTOM NAV */
+.bottom-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 60px;
+  border-top: 1px solid var(--border);
+  background: var(--white);
+  position: sticky;
+  bottom: 0;
+}
+.btn-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: 100px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  background: var(--white);
+  color: var(--text);
+  transition: all 0.18s;
+  text-decoration: none;
+}
+.btn-nav:hover { border-color: var(--globo-red); color: var(--globo-red); }
+.btn-nav.primary {
+  background: var(--globo-red);
+  color: white;
+  border-color: var(--globo-red);
+}
+.btn-nav.primary:hover { background: var(--globo-red-dark); }
+.btn-nav.hidden { visibility: hidden; }
+
+/* FOOTER */
+footer {
+  background: var(--text);
+  color: rgba(255,255,255,0.5);
+  text-align: center;
+  padding: 32px;
+  font-size: 12px;
+}
+footer strong { color: white; font-weight: 500; }
+.footer-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.footer-logo .dot { width: 16px; height: 16px; background: var(--globo-red); border-radius: 50%; }
+
+/* PROGRESS BAR */
+.progress-bar {
+  position: fixed;
+  top: var(--header-h);
+  left: var(--sidebar-w);
+  right: 0;
+  height: 3px;
+  background: var(--border);
+  z-index: 150;
+}
+.progress-fill {
+  height: 100%;
+  background: var(--globo-red);
+  transition: width 0.3s ease;
+}
+
+@media (max-width: 768px) {
+  .sidebar { display: none; }
+  main { margin-left: 0; }
+  .parts-grid { grid-template-columns: 1fr; }
+  .content-wrap { padding: 32px 24px; }
+  .hero { padding: 48px 24px 40px; }
+  .stats-row { grid-template-columns: 1fr; }
+  .bottom-nav { padding: 16px 24px; }
+  .progress-bar { left: 0; }
+}
+</style>
+</head>
+<body>
+
+<!-- PROGRESS BAR -->
+<div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:33%"></div></div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-logo">
+    <div class="globo-dot">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10"/><path d="M12 2a10 10 0 0 1 0 20A10 10 0 0 1 12 2" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="1.5"/><path d="M2 12h20M12 2c-3 4-3 14 0 20M12 2c3 4 3 14 0 20" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="1"/></svg>
+    </div>
+    GLOBO <span>Core Infra &amp; Telecom</span>
+  </div>
+  <nav class="header-nav">
+    <a href="#" class="active" onclick="goTo('inicio');return false">Início</a>
+    <a href="#" onclick="goTo('voc');return false">Programa VoC</a>
+    <a href="#" onclick="goTo('painel');return false">Painel Único</a>
+  </nav>
+</header>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sidebar-section-label">Visão Geral</div>
+  <a class="sidebar-link active" id="sl-inicio" onclick="goTo('inicio')">
+    <span class="icon">🏠</span> Início
+  </a>
+  <a class="sidebar-link" id="sl-meta" onclick="goTo('meta')">
+    <span class="icon">🎯</span> Meta 4 Resumo
+  </a>
+
+  <div class="sidebar-section-label">KR2 Programa VoC</div>
+  <a class="sidebar-link" id="sl-voc" onclick="goTo('voc')">
+    <span class="icon">🗣️</span> O que é o VoC?
+  </a>
+  <a class="sidebar-link" id="sl-jornadas" onclick="goTo('jornadas')">
+    <span class="icon">🗺️</span> Mapeamento de jornadas
+  </a>
+  <a class="sidebar-link" id="sl-metodologia" onclick="goTo('metodologia')">
+    <span class="icon">📊</span> Metodologia de coleta
+  </a>
+  <a class="sidebar-link" id="sl-metricas" onclick="goTo('metricas')">
+    <span class="icon">📈</span> Métricas e gaps
+  </a>
+  <a class="sidebar-link" id="sl-foundation" onclick="goTo('foundation')">
+    <span class="icon">🔄</span> Foundation & melhoria
+  </a>
+
+  <div class="sidebar-section-label">KR3 Painel Único</div>
+  <a class="sidebar-link" id="sl-painel" onclick="goTo('painel')">
+    <span class="icon">📺</span> Painel operacional
+  </a>
+  <a class="sidebar-link" id="sl-kpis" onclick="goTo('kpis')">
+    <span class="icon">🔢</span> Os 10 KPIs
+  </a>
+  <a class="sidebar-link" id="sl-integracao" onclick="goTo('integracao')">
+    <span class="icon">🔌</span> Integração ITSM
+  </a>
+  <a class="sidebar-link" id="sl-rituais" onclick="goTo('rituais')">
+    <span class="icon">📅</span> Rituais de gestão
+  </a>
+
+
+</aside>
+
+<!-- MAIN -->
+<main id="main">
+
+<!-- ══════════════════════════════ INÍCIO CAPA ══════════════════════════════ -->
+<div class="page-section visible" id="sec-inicio">
+<style>
+.capa {
+  position: relative;
+  min-height: calc(100vh - var(--header-h));
+  background: #f8f9fb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+/* Formas decorativas estilo Globo */
+.capa-shapes { position: absolute; inset: 0; pointer-events: none; }
+/* Grupo canto superior esquerdo */
+.shape { position: absolute; border-radius: 60px; }
+.s1  { width:18px;  height:120px; background:#00C177; top:30px;  left:30px;  transform:rotate(-40deg); opacity:.9; }
+.s2  { width:18px;  height:90px;  background:#0050A0; top:60px;  left:55px;  transform:rotate(-40deg); opacity:.9; }
+.s3  { width:18px;  height:70px;  background:#003D7A; top:85px;  left:78px;  transform:rotate(-40deg); opacity:.9; }
+.s4  { width:32px;  height:32px;  background:#00C177; border-radius:50%; top:150px; left:28px; }
+.s5  { width:22px;  height:22px;  background:#0050A0; border-radius:50%; top:195px; left:55px; }
+/* Curva verde canto esquerdo */
+.s6  { width:3px; height:130px; background:transparent; border:3px solid #00C177; border-radius:50%; top:230px; left:15px; border-right:none; border-top:none; transform:rotate(-10deg) scaleX(3); }
+/* Grupo canto superior direito */
+.s7  { width:18px;  height:130px; background:#0050A0; top:20px;  right:60px; transform:rotate(-40deg); opacity:.9; }
+.s8  { width:18px;  height:100px; background:#003D7A; top:50px;  right:38px; transform:rotate(-40deg); opacity:.9; }
+.s9  { width:18px;  height:75px;  background:#00C177; top:75px;  right:15px; transform:rotate(-40deg); opacity:.9; }
+.s10 { width:28px;  height:28px;  background:#0050A0; border-radius:50%; top:30px;  right:16px; }
+.s11 { width:20px;  height:20px;  background:#00C177; border-radius:50%; top:165px; right:48px; }
+.s12 { width:14px;  height:14px;  background:#003D7A; border-radius:50%; top:195px; right:20px; }
+/* Grupo canto inferior esquerdo */
+.s13 { width:18px;  height:120px; background:#0050A0; bottom:60px; left:25px; transform:rotate(-40deg); opacity:.9; }
+.s14 { width:18px;  height:90px;  background:#003D7A; bottom:40px; left:50px; transform:rotate(-40deg); opacity:.9; }
+.s15 { width:18px;  height:65px;  background:#00C177; bottom:25px; left:72px; transform:rotate(-40deg); opacity:.9; }
+.s16 { width:30px;  height:30px;  background:#00C177; border-radius:50%; bottom:185px; left:28px; }
+.s17 { width:20px;  height:20px;  background:#0050A0; border-radius:50%; bottom:155px; left:62px; }
+/* Curva canto inferior direito */
+.s18 { width:3px; height:130px; background:transparent; border:3px solid #00C177; border-radius:50%; bottom:120px; right:10px; border-left:none; border-bottom:none; transform:rotate(10deg) scaleX(3); }
+.s19 { width:18px;  height:100px; background:#003D7A; bottom:50px; right:55px; transform:rotate(-40deg); opacity:.9; }
+.s20 { width:18px;  height:75px;  background:#0050A0; bottom:35px; right:30px; transform:rotate(-40deg); opacity:.9; }
+.s21 { width:22px;  height:22px;  background:#00C177; border-radius:50%; bottom:170px; right:22px; }
+
+.capa-center {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  padding: 40px 60px;
+  max-width: 680px;
+}
+
+/* Logo VoC */
+.voc-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 36px;
+}
+.voc-logo-icon {
+  width: 56px; height: 56px;
+  background: #0050A0;
+  border-radius: 16px;
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+  flex-shrink: 0;
+}
+.voc-logo-icon svg { width: 32px; height: 32px; }
+.voc-logo-text {
+  text-align: left;
+}
+.voc-logo-name {
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #6B6B6B;
+  line-height: 1;
+  margin-bottom: 2px;
+}
+.voc-logo-name span { color: #0050A0; }
+
+/* Título principal */
+.capa-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(48px, 7vw, 80px);
+  font-weight: 900;
+  line-height: 1.0;
+  letter-spacing: -0.03em;
+  color: #1A1A1A;
+  margin-bottom: 8px;
+}
+.capa-title .voc-word {
+  color: #0050A0;
+  font-style: italic;
+}
+.capa-subtitle-line {
+  width: 60px; height: 4px;
+  background: #0050A0;
+  margin: 20px auto;
+  border-radius: 2px;
+}
+.capa-gestao {
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #6B6B6B;
+  margin-bottom: 10px;
+}
+.capa-desc {
+  font-size: 15px;
+  font-weight: 400;
+  color: #6B6B6B;
+  margin-bottom: 44px;
+  line-height: 1.6;
+}
+.capa-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #0050A0;
+  color: white;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 14px 32px;
+  border-radius: 100px;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s;
+  text-decoration: none;
+}
+.capa-btn:hover { background: #003D7A; transform: translateY(-2px); }
+.capa-date {
+  margin-top: 40px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #003D7A;
+  color: white;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 7px 18px;
+  border-radius: 100px;
+  letter-spacing: 0.04em;
+}
+</style>
+
+<div class="capa">
+  <div class="capa-shapes">
+    <div class="shape s1"></div>
+    <div class="shape s2"></div>
+    <div class="shape s3"></div>
+    <div class="shape s4"></div>
+    <div class="shape s5"></div>
+    <div class="shape s7"></div>
+    <div class="shape s8"></div>
+    <div class="shape s9"></div>
+    <div class="shape s10"></div>
+    <div class="shape s11"></div>
+    <div class="shape s12"></div>
+    <div class="shape s13"></div>
+    <div class="shape s14"></div>
+    <div class="shape s15"></div>
+    <div class="shape s16"></div>
+    <div class="shape s17"></div>
+    <div class="shape s19"></div>
+    <div class="shape s20"></div>
+    <div class="shape s21"></div>
+    <!-- curvas SVG -->
+    <svg style="position:absolute;top:180px;left:0;width:80px;height:100px;overflow:visible" viewBox="0 0 80 100">
+      <path d="M70 10 Q10 50 70 90" fill="none" stroke="#00C177" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+    <svg style="position:absolute;bottom:100px;right:0;width:80px;height:100px;overflow:visible" viewBox="0 0 80 100">
+      <path d="M10 10 Q70 50 10 90" fill="none" stroke="#00C177" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+  </div>
+
+  <div class="capa-center">
+    <!-- Título -->
+    <div style="font-size:20px;font-weight:400;color:#6B6B6B;letter-spacing:0.02em;margin-bottom:16px;">Voz do Cliente · Core Infra &amp; Telecom</div>
+    <div class="capa-title">
+      Programa<br><span class="voc-word">VoC</span>
+    </div>
+
+    <div class="capa-subtitle-line"></div>
+
+    <div class="capa-gestao">Gestão de Qualidade</div>
+
+
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════════════════ META ══════════════════════════════ -->
+<div class="page-section" id="sec-meta">
+  <div class="content-wrap">
+    <div class="section-eyebrow"><span class="etapa-badge">Visão geral</span><div class="etapa-divider"></div></div>
+    <h2 class="content-title">Meta 4 Resumo executivo</h2>
+    <p class="content-intro">Estruturação do Modelo de Qualidade e Jornada de Experiência do Usuário para Core Infra Telecom, com peso de 20% no ciclo de avaliação.</p>
+
+    <div class="stats-row">
+      <div class="stat-card"><div class="stat-num">3</div><div class="stat-label">Key Results no total</div></div>
+      <div class="stat-card"><div class="stat-num" style="color:#1A1A1A">1</div><div class="stat-label">KR concluído (KR1)</div></div>
+      <div class="stat-card"><div class="stat-num">Q3</div><div class="stat-label">Prazo de entrega KR2 e KR3</div></div>
+    </div>
+
+    <div class="blocos">
+      <div class="bloco">
+        <div class="bloco-top">
+          <div><div class="bloco-num">KR1</div><div class="bloco-title">Time de Qualidade Core Infra &amp; Telecom</div></div>
+          <span class="bloco-period" style="background:#f0fdf4;color:#16a34a;border-color:#bbf7d0">✓ Concluído · Q2</span>
+        </div>
+        <p class="bloco-desc">Criação e estruturação do time dedicado à qualidade, responsável por estabelecer, monitorar e garantir padrões de excelência, conformidade com normas e melhoria contínua.</p>
+      </div>
+      <div class="bloco">
+        <div class="bloco-top">
+          <div><div class="bloco-num">KR2</div><div class="bloco-title">Programa VoC Voice of the Customer</div></div>
+          <span class="bloco-period">Em andamento · Q3</span>
+        </div>
+        <p class="bloco-desc">Implantar programa estruturado com métricas de gaps e pontos de evolução de todas as jornadas do cliente interno, alimentando a Foundation de dados e melhoria contínua.</p>
+      </div>
+      <div class="bloco">
+        <div class="bloco-top">
+          <div><div class="bloco-num">KR3</div><div class="bloco-title">Painel único operacional 10 KPIs</div></div>
+          <span class="bloco-period">Em andamento · Q3</span>
+        </div>
+        <p class="bloco-desc">Disponibilizar e institucionalizar o painel único consolidando no mínimo 10 KPIs estratégicos e táticos, integrando bases ITSM e observabilidade, com uso recorrente em rituais de gestão.</p>
+      </div>
+    </div>
+
+    <div class="s-divider"></div>
+
+    <!-- MAPA DA DIRETORIA -->
+    <style>
+    .dir-header {
+      margin-bottom: 24px;
+    }
+    .dir-header h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px; font-weight: 700;
+      letter-spacing: -0.01em; margin-bottom: 6px;
+    }
+    .dir-header p { font-size: 13px; color: var(--text-muted); }
+
+    .gerencia-block {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 12px;
+      transition: box-shadow 0.2s;
+    }
+    .gerencia-block:hover { box-shadow: 0 2px 16px rgba(0,80,160,0.07); }
+
+    .gerencia-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 20px;
+      cursor: pointer;
+      background: var(--white);
+      transition: background 0.15s;
+      gap: 12px;
+    }
+    .gerencia-header:hover { background: #EEF4FF; }
+    .gerencia-header.open { background: #EEF4FF; border-bottom: 1px solid var(--globo-red-border); }
+
+    .gerencia-left { display: flex; align-items: center; gap: 12px; }
+    .gerencia-icon {
+      width: 36px; height: 36px; border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px; flex-shrink: 0;
+    }
+    .gerencia-name { font-size: 14px; font-weight: 600; color: var(--text); }
+    .gerencia-count { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+    .gerencia-chevron { font-size: 12px; color: var(--text-muted); transition: transform 0.2s; flex-shrink: 0; }
+    .gerencia-header.open .gerencia-chevron { transform: rotate(180deg); }
+
+    .gerencia-body { display: none; background: var(--bg); }
+    .gerencia-body.open { display: block; }
+
+    .coord-block { border-bottom: 1px solid var(--border-light); }
+    .coord-block:last-child { border-bottom: none; }
+    .coord-title {
+      padding: 12px 20px 8px 56px;
+      font-size: 11px; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: #0050A0;
+    }
+    .servicos-grid {
+      display: flex; flex-wrap: wrap; gap: 6px;
+      padding: 0 20px 14px 56px;
+    }
+    .servico-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 11px; padding: 4px 10px;
+      border-radius: 100px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+    .servico-pill.plataforma { border-color: #BDD4F5; color: #003D7A; background: #EEF4FF; }
+    .servico-pill.servico-critico { border-color: #FCA5A5; color: #991B1B; background: #FEF2F2; }
+
+    .dir-legend {
+      display: flex; gap: 16px; margin-top: 16px; flex-wrap: wrap;
+    }
+    .legend-item {
+      display: flex; align-items: center; gap: 6px;
+      font-size: 11px; color: var(--text-muted);
+    }
+    .legend-dot {
+      width: 10px; height: 10px; border-radius: 3px;
+    }
+    .dir-total-bar {
+      background: #EEF4FF; border: 1px solid #BDD4F5;
+      border-radius: 10px; padding: 12px 16px;
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 20px; flex-wrap: wrap; gap: 8px;
+    }
+    .dir-total-bar span { font-size: 13px; color: #003D7A; }
+    .dir-total-bar strong { color: #0050A0; }
+    </style>
+
+    <div class="dir-header">
+      <h3>A diretoria que o VoC vai cobrir</h3>
+      <p>Clique em cada gerência para ver as coordenações, serviços e plataformas envolvidas</p>
+    </div>
+
+    <div class="dir-total-bar">
+      <span>🏢 <strong>4 gerências</strong> · 9 coordenações · 40+ serviços e plataformas</span>
+      <span style="font-size:11px;color:#0050A0;font-weight:500">Todo esse escopo será ouvido pelo VoC</span>
+    </div>
+
+    <!-- GERÊNCIA 1 -->
+    <div class="gerencia-block">
+      <div class="gerencia-header" onclick="toggleGerencia(this)">
+        <div class="gerencia-left">
+          <div class="gerencia-icon" style="background:#EEF4FF">☁️</div>
+          <div>
+            <div class="gerencia-name">Cloud e Plataformas de Infra & Telecom</div>
+            <div class="gerencia-count">2 coordenações · 12 serviços e plataformas</div>
+          </div>
+        </div>
+        <span class="gerencia-chevron">▼</span>
+      </div>
+      <div class="gerencia-body">
+        <div class="coord-block">
+          <div class="coord-title">Cloud & Core Platforms</div>
+          <div class="servicos-grid">
+            <span class="servico-pill plataforma">☁️ OmniCloud</span>
+            <span class="servico-pill plataforma">🏗️ Cloud Foundation</span>
+            <span class="servico-pill plataforma">🌐 NetworkAPI / CadvLan</span>
+            <span class="servico-pill plataforma">⚡ Magneto</span>
+            <span class="servico-pill">🔒 GDNS</span>
+            <span class="servico-pill">🔐 CertifySSL</span>
+            <span class="servico-pill plataforma">🖥️ Portal Telecom</span>
+            <span class="servico-pill">🔗 Portal Peering</span>
+          </div>
+        </div>
+        <div class="coord-block">
+          <div class="coord-title">Delivery & Runtime</div>
+          <div class="servicos-grid">
+            <span class="servico-pill plataforma">⚙️ KaaS</span>
+            <span class="servico-pill plataforma">🗄️ DBaaS</span>
+            <span class="servico-pill plataforma">🦢 Tsuru</span>
+            <span class="servico-pill">⚡ KubeCache</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GERÊNCIA 2 -->
+    <div class="gerencia-block">
+      <div class="gerencia-header" onclick="toggleGerencia(this)">
+        <div class="gerencia-left">
+          <div class="gerencia-icon" style="background:#F0FDF4">🛠️</div>
+          <div>
+            <div class="gerencia-name">Infra e Serviços Essenciais</div>
+            <div class="gerencia-count">3 coordenações · 17 serviços e plataformas</div>
+          </div>
+        </div>
+        <span class="gerencia-chevron">▼</span>
+      </div>
+      <div class="gerencia-body">
+        <div class="coord-block">
+          <div class="coord-title">OSS & Serviços Essenciais</div>
+          <div class="servicos-grid">
+            <span class="servico-pill servico-critico">🔑 Active Directory</span>
+            <span class="servico-pill">🔐 RADIUS</span>
+            <span class="servico-pill servico-critico">🌐 DNS BIND / Corp</span>
+            <span class="servico-pill">📧 SMTP</span>
+            <span class="servico-pill">📁 SFTP / File Server</span>
+            <span class="servico-pill plataforma">🤖 Foreman</span>
+            <span class="servico-pill plataforma">💿 Golden Images</span>
+            <span class="servico-pill plataforma">🖥️ XCP-ng</span>
+            <span class="servico-pill">🖥️ RDS / VDI</span>
+            <span class="servico-pill plataforma">📋 SCCM</span>
+            <span class="servico-pill">🔀 Squid</span>
+            <span class="servico-pill">🛡️ Governança de Certificados</span>
+          </div>
+        </div>
+        <div class="coord-block">
+          <div class="coord-title">Infra Dados</div>
+          <div class="servicos-grid">
+            <span class="servico-pill servico-critico">🗄️ Oracle</span>
+            <span class="servico-pill">🗄️ SQL Server</span>
+            <span class="servico-pill">🗄️ MySQL</span>
+            <span class="servico-pill">🗄️ PostgreSQL</span>
+            <span class="servico-pill">🍃 MongoDB</span>
+            <span class="servico-pill">⚡ Redis</span>
+            <span class="servico-pill plataforma">☁️ Firestore</span>
+          </div>
+        </div>
+        <div class="coord-block">
+          <div class="coord-title">Storage & Backup</div>
+          <div class="servicos-grid">
+            <span class="servico-pill">💾 DataCare</span>
+            <span class="servico-pill">🔒 DataProtection</span>
+            <span class="servico-pill plataforma">🗂️ S3 Cloud</span>
+            <span class="servico-pill plataforma">🗂️ S3 (Swift)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GERÊNCIA 3 -->
+    <div class="gerencia-block">
+      <div class="gerencia-header" onclick="toggleGerencia(this)">
+        <div class="gerencia-left">
+          <div class="gerencia-icon" style="background:#FFF7ED">🌐</div>
+          <div>
+            <div class="gerencia-name">Redes & Backbone</div>
+            <div class="gerencia-count">2 coordenações · 8 serviços e plataformas</div>
+          </div>
+        </div>
+        <span class="gerencia-chevron">▼</span>
+      </div>
+      <div class="gerencia-body">
+        <div class="coord-block">
+          <div class="coord-title">Redes & Backbone</div>
+          <div class="servicos-grid">
+            <span class="servico-pill plataforma">🔗 Rede Core</span>
+            <span class="servico-pill plataforma">🏢 Rede Campus</span>
+            <span class="servico-pill plataforma">📡 NetTools</span>
+            <span class="servico-pill">🤝 Clientes Especiais</span>
+            <span class="servico-pill">📺 Soluções Mídia</span>
+          </div>
+        </div>
+        <div class="coord-block">
+          <div class="coord-title">WAN, CDN & Cloud Networking</div>
+          <div class="servicos-grid">
+            <span class="servico-pill">🌍 WAN</span>
+            <span class="servico-pill">📡 CDN</span>
+            <span class="servico-pill plataforma">☁️ Cloud Networking</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GERÊNCIA 4 -->
+    <div class="gerencia-block">
+      <div class="gerencia-header" onclick="toggleGerencia(this)">
+        <div class="gerencia-left">
+          <div class="gerencia-icon" style="background:#EEF4FF">📊</div>
+          <div>
+            <div class="gerencia-name">FinOps & Gestão de Qualidade</div>
+            <div class="gerencia-count">2 coordenações · Área desta Meta</div>
+          </div>
+        </div>
+        <span class="gerencia-chevron">▼</span>
+      </div>
+      <div class="gerencia-body">
+        <div class="coord-block">
+          <div class="coord-title">FinOps</div>
+          <div class="servicos-grid">
+            <span class="servico-pill plataforma">💰 Gestão de Custos Cloud</span>
+            <span class="servico-pill plataforma">📊 FinOps Dashboard</span>
+            <span class="servico-pill">📋 Governança de Recursos</span>
+          </div>
+        </div>
+        <div class="coord-block">
+          <div class="coord-title">Gestão de Qualidade</div>
+          <div class="servicos-grid">
+            <span class="servico-pill plataforma" style="border-color:#0050A0;background:#003D7A;color:white">🎯 Programa VoC (KR2)</span>
+            <span class="servico-pill plataforma" style="border-color:#0050A0;background:#003D7A;color:white">📺 Painel Único (KR3)</span>
+            <span class="servico-pill">✅ Modelo de Qualidade</span>
+            <span class="servico-pill">📋 Melhoria Contínua</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dir-legend">
+      <div class="legend-item"><div class="legend-dot" style="background:#BDD4F5;border:1px solid #BDD4F5"></div>Plataforma</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#FCA5A5;border:1px solid #FCA5A5"></div>Serviço crítico</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--border);border:1px solid var(--border)"></div>Serviço</div>
+    </div>
+
+    <script>
+    function toggleGerencia(header) {
+      header.classList.toggle('open');
+      const body = header.nextElementSibling;
+      body.classList.toggle('open');
+    }
+    </script>
+
+  </div>
+</div>
+<div class="page-section" id="sec-voc">
+<style>
+/* ── VoC PAGE STYLES ── */
+.voc-hero-band {
+  background: linear-gradient(135deg, #003D7A 0%, #0050A0 60%, #0066CC 100%);
+  color: white;
+  padding: 48px 60px 40px;
+  position: relative;
+  overflow: hidden;
+}
+.voc-hero-band::before {
+  content:'';
+  position:absolute;
+  right:-60px; top:-60px;
+  width:300px; height:300px;
+  border-radius:50%;
+  background: rgba(255,255,255,0.05);
+}
+.voc-hero-band::after {
+  content:'';
+  position:absolute;
+  right:80px; bottom:-80px;
+  width:200px; height:200px;
+  border-radius:50%;
+  background: rgba(0,193,119,0.12);
+}
+.voc-hero-band h2 {
+  font-family:'Playfair Display',serif;
+  font-size:32px; font-weight:900;
+  letter-spacing:-0.02em;
+  margin-bottom:10px;
+}
+.voc-hero-band p {
+  font-size:15px; font-weight:300;
+  opacity:0.85; max-width:540px;
+  line-height:1.7;
+}
+.voc-hero-badge {
+  display:inline-flex; align-items:center; gap:6px;
+  background:rgba(0,193,119,0.2);
+  border:1px solid rgba(0,193,119,0.4);
+  color:#00C177;
+  font-size:11px; font-weight:600;
+  letter-spacing:0.1em; text-transform:uppercase;
+  padding:5px 14px; border-radius:100px;
+  margin-bottom:20px;
+}
+
+/* DEFINIÇÃO INTERATIVA */
+.voc-definition {
+  padding: 40px 60px;
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+}
+.voc-def-tabs {
+  display:flex; gap:0;
+  border:1px solid var(--border);
+  border-radius:10px;
+  overflow:hidden;
+  margin-bottom:28px;
+}
+.voc-tab {
+  flex:1; padding:14px 10px;
+  font-size:13px; font-weight:500;
+  text-align:center; cursor:pointer;
+  border:none; background:var(--bg);
+  color:var(--text-muted);
+  transition:all 0.2s;
+  border-right:1px solid var(--border);
+}
+.voc-tab:last-child { border-right:none; }
+.voc-tab.active {
+  background: #0050A0;
+  color:white;
+}
+.voc-tab-content { display:none; }
+.voc-tab-content.active { display:block; }
+.voc-def-grid {
+  display:grid; grid-template-columns:1fr 1fr;
+  gap:16px;
+}
+.voc-def-card {
+  background:var(--bg);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:20px;
+}
+.voc-def-icon {
+  font-size:28px; margin-bottom:10px;
+}
+.voc-def-title {
+  font-size:14px; font-weight:600;
+  margin-bottom:6px; color:var(--text);
+}
+.voc-def-text {
+  font-size:13px; color:var(--text-muted);
+  line-height:1.65;
+}
+
+/* CICLO VISUAL */
+.voc-cycle-wrap {
+  padding: 40px 60px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+.voc-cycle-wrap h3 {
+  font-family:'Playfair Display',serif;
+  font-size:20px; font-weight:700;
+  margin-bottom:24px; letter-spacing:-0.01em;
+}
+.voc-cycle {
+  display:flex; align-items:center;
+  gap:0; overflow-x:auto;
+  padding-bottom:8px;
+}
+.voc-step {
+  display:flex; flex-direction:column;
+  align-items:center; text-align:center;
+  min-width:120px; cursor:pointer;
+  padding: 16px 8px;
+  border-radius:12px;
+  transition:background 0.2s;
+}
+.voc-step:hover { background:rgba(0,80,160,0.06); }
+.voc-step.active-step .voc-step-circle { background:#0050A0; color:white; transform:scale(1.12); }
+.voc-step-circle {
+  width:52px; height:52px;
+  border-radius:50%;
+  background:var(--white);
+  border:2px solid var(--border);
+  display:flex; align-items:center; justify-content:center;
+  font-size:20px; margin-bottom:10px;
+  transition:all 0.25s;
+}
+.voc-step-label {
+  font-size:12px; font-weight:600;
+  color:var(--text); line-height:1.3;
+}
+.voc-step-sub { font-size:11px; color:var(--text-muted); margin-top:3px; }
+.voc-arrow {
+  font-size:18px; color:#BDD4F5;
+  margin:0 2px; flex-shrink:0;
+  padding-bottom:20px;
+}
+.voc-step-detail {
+  background:var(--white);
+  border:1px solid var(--globo-red-border);
+  border-radius:12px;
+  padding:20px 24px;
+  margin-top:16px;
+  font-size:14px;
+  color:var(--text-muted);
+  line-height:1.7;
+  min-height:80px;
+  transition:all 0.2s;
+}
+.voc-step-detail strong { color:#0050A0; }
+
+/* EXEMPLOS TELECOM */
+.voc-examples {
+  padding: 40px 60px;
+  background:var(--white);
+  border-bottom:1px solid var(--border);
+}
+.voc-examples h3 {
+  font-family:'Playfair Display',serif;
+  font-size:20px; font-weight:700;
+  margin-bottom:6px; letter-spacing:-0.01em;
+}
+.voc-examples-sub {
+  font-size:13px; color:var(--text-muted);
+  margin-bottom:24px;
+}
+.voc-ex-grid {
+  display:grid; grid-template-columns:1fr 1fr;
+  gap:14px;
+}
+.voc-ex-card {
+  border:1px solid var(--border);
+  border-radius:12px; overflow:hidden;
+  cursor:pointer;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.voc-ex-card:hover {
+  border-color: #BDD4F5;
+  box-shadow: 0 4px 20px rgba(0,80,160,0.08);
+}
+.voc-ex-header {
+  padding:14px 18px;
+  background:#EEF4FF;
+  display:flex; align-items:center; gap:10px;
+  border-bottom:1px solid var(--border);
+}
+.voc-ex-emoji { font-size:20px; }
+.voc-ex-area { font-size:13px; font-weight:600; color:#003D7A; }
+.voc-ex-body { padding:14px 18px; }
+.voc-ex-quote {
+  font-size:13px; color:var(--text-muted);
+  font-style:italic; line-height:1.6;
+  margin-bottom:12px;
+  padding-left:10px;
+  border-left:3px solid #BDD4F5;
+}
+.voc-ex-metric {
+  display:flex; align-items:center; justify-content:space-between;
+}
+.voc-ex-score-label { font-size:11px; color:var(--text-light); }
+.voc-ex-score {
+  font-size:13px; font-weight:600;
+  padding:3px 10px; border-radius:100px;
+}
+.score-red { background:#FEF2F2; color:#991B1B; }
+.score-yellow { background:#FFFBEB; color:#92400E; }
+.score-green { background:#F0FDF4; color:#166534; }
+
+/* COMPARATIVO SEM/COM */
+.voc-compare {
+  padding: 40px 60px;
+  background:var(--bg);
+  border-bottom:1px solid var(--border);
+}
+.voc-compare h3 {
+  font-family:'Playfair Display',serif;
+  font-size:20px; font-weight:700;
+  margin-bottom:24px; letter-spacing:-0.01em;
+}
+.compare-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.compare-col { border-radius:12px; overflow:hidden; }
+.compare-col-header {
+  padding:14px 20px;
+  font-size:12px; font-weight:700;
+  letter-spacing:0.08em; text-transform:uppercase;
+}
+.compare-col-header.sem { background:#FEF2F2; color:#991B1B; }
+.compare-col-header.com { background:#EEF4FF; color:#003D7A; }
+.compare-col-body {
+  background:var(--white);
+  border:1px solid var(--border);
+  border-top:none;
+  border-radius:0 0 12px 12px;
+  padding:4px 0;
+}
+.compare-item {
+  display:flex; align-items:flex-start; gap:10px;
+  padding:12px 20px;
+  border-bottom:1px solid var(--border-light);
+  font-size:13px; color:var(--text-muted);
+  line-height:1.5;
+}
+.compare-item:last-child { border-bottom:none; }
+.compare-icon { flex-shrink:0; font-size:14px; margin-top:1px; }
+
+/* QUIZ */
+.voc-quiz {
+  padding:40px 60px;
+  background:var(--white);
+}
+.voc-quiz h3 {
+  font-family:'Playfair Display',serif;
+  font-size:20px; font-weight:700;
+  margin-bottom:6px; letter-spacing:-0.01em;
+}
+.voc-quiz-sub { font-size:13px; color:var(--text-muted); margin-bottom:24px; }
+.quiz-q {
+  background:var(--bg);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:22px 24px;
+  margin-bottom:12px;
+}
+.quiz-question { font-size:14px; font-weight:500; margin-bottom:14px; }
+.quiz-options { display:flex; flex-direction:column; gap:8px; }
+.quiz-opt {
+  padding:10px 16px;
+  border:1px solid var(--border);
+  border-radius:8px;
+  font-size:13px;
+  cursor:pointer;
+  background:var(--white);
+  text-align:left;
+  color:var(--text);
+  transition:all 0.18s;
+}
+.quiz-opt:hover { border-color:#BDD4F5; background:#EEF4FF; }
+.quiz-opt.correct { background:#F0FDF4; border-color:#86EFAC; color:#166534; }
+.quiz-opt.wrong { background:#FEF2F2; border-color:#FCA5A5; color:#991B1B; }
+.quiz-feedback {
+  margin-top:10px; font-size:13px;
+  padding:10px 14px; border-radius:8px;
+  display:none;
+}
+.quiz-feedback.show { display:block; }
+.quiz-feedback.ok { background:#F0FDF4; color:#166534; }
+.quiz-feedback.nok { background:#FEF2F2; color:#991B1B; }
+</style>
+
+<!-- HERO BAND -->
+<div class="voc-hero-band">
+  <div class="voc-hero-badge">KR2 Voice of the Customer</div>
+  <h2>O que é o programa VoC?</h2>
+  <p>Uma metodologia estruturada para ouvir, entender e agir sobre a experiência dos clientes internos transformando percepções em dados e dados em melhoria contínua.</p>
+</div>
+
+<!-- DEFINIÇÃO COM ABAS -->
+<div class="voc-definition">
+  <h3 style="font-family:'Playfair Display',serif;font-size:20px;font-weight:700;margin-bottom:6px;letter-spacing:-0.01em">Entendendo o VoC</h3>
+  <p style="font-size:13px;color:var(--text-muted);margin-bottom:20px">Clique em cada perspectiva para explorar</p>
+  <div class="voc-def-tabs">
+    <button class="voc-tab active" onclick="showTab('conceito')">💡 Conceito</button>
+    <button class="voc-tab" onclick="showTab('objetivo')">🎯 Objetivo</button>
+    <button class="voc-tab" onclick="showTab('pilares')">🏛️ Pilares</button>
+    <button class="voc-tab" onclick="showTab('resultado')">📈 Resultado</button>
+  </div>
+
+  <div class="voc-tab-content active" id="tab-conceito">
+    <div class="voc-def-grid">
+      <div class="voc-def-card">
+        <div class="voc-def-icon">🗣️</div>
+        <div class="voc-def-title">Voice of the Customer</div>
+        <div class="voc-def-text">O VoC é uma metodologia que coleta, organiza e analisa sistematicamente o feedback dos clientes internos sobre suas experiências com os serviços e processos da área.</div>
+      </div>
+      <div class="voc-def-card">
+        <div class="voc-def-icon">🔄</div>
+        <div class="voc-def-title">Mais que uma pesquisa</div>
+        <div class="voc-def-text">Diferente de pesquisas pontuais, o VoC é um programa contínuo: coleta → análise → priorização → ação → validação. O ciclo se retroalimenta e nunca para.</div>
+      </div>
+      <div class="voc-def-card">
+        <div class="voc-def-icon">🔬</div>
+        <div class="voc-def-title">Dados qualitativos + quantitativos</div>
+        <div class="voc-def-text">Combina scores numéricos (exemplo: NPS, CSAT, CES) com feedback descritivo capturando tanto a intensidade do problema quanto a natureza do gap.</div>
+      </div>
+      <div class="voc-def-card">
+        <div class="voc-def-icon">🌐</div>
+        <div class="voc-def-title">Cliente interno como foco</div>
+        <div class="voc-def-text">No contexto de Core Infra &amp; Telecom, o "cliente" é o colaborador interno que depende dos serviços de infraestrutura para entregar valor ao negócio.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="voc-tab-content" id="tab-objetivo">
+    <div class="voc-def-grid">
+      <div class="voc-def-card">
+        <div class="voc-def-icon">🚨</div>
+        <div class="voc-def-title">Identificar problemas antes dos incidentes</div>
+        <div class="voc-def-text">Falhas de experiência se acumulam silenciosamente. O VoC cria um canal de escuta que revela fricções antes que elas virem indisponibilidades ou reclamações formais.</div>
+      </div>
+      <div class="voc-def-card">
+        <div class="voc-def-icon">📊</div>
+        <div class="voc-def-title">Transformar percepção em dado</div>
+        <div class="voc-def-text">"O processo de implantação é lento" vira: NPS da jornada de implantação = 32, gap principal = tempo de resposta entre etapas. Dado acionável, não opinião.</div>
+      </div>
+      <div class="voc-def-card">
+        <div class="voc-def-icon">🎯</div>
+        <div class="voc-def-title">Priorizar onde melhorar</div>
+        <div class="voc-def-text">Com dados de múltiplas jornadas, é possível priorizar investimentos onde o gap é maior e o impacto no negócio é mais significativo.</div>
+      </div>
+      <div class="voc-def-card">
+        <div class="voc-def-icon">🤝</div>
+        <div class="voc-def-title">Criar cultura de escuta</div>
+        <div class="voc-def-text">O maior resultado do VoC não é o dashboard é a mudança cultural: áreas que passam a ouvir seus clientes internos sistematicamente e agir com base no feedback.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="voc-tab-content" id="tab-pilares">
+    <div class="voc-def-grid">
+      <div class="voc-def-card" style="border-left:3px solid #0050A0">
+        <div class="voc-def-icon">👂</div>
+        <div class="voc-def-title">1. Escuta</div>
+        <div class="voc-def-text">Coleta sistemática de feedback via surveys (NPS/CSAT/CES), entrevistas, análise de chamados e observação direta das jornadas.</div>
+      </div>
+      <div class="voc-def-card" style="border-left:3px solid #0066CC">
+        <div class="voc-def-icon">🧠</div>
+        <div class="voc-def-title">2. Análise</div>
+        <div class="voc-def-text">Classificação e priorização dos gaps por impacto e frequência. Identificação de padrões e correlações entre jornadas.</div>
+      </div>
+      <div class="voc-def-card" style="border-left:3px solid #00C177">
+        <div class="voc-def-icon">⚡</div>
+        <div class="voc-def-title">3. Ação</div>
+        <div class="voc-def-text">Tradução dos insights em planos de melhoria com dono, prazo e critério de sucesso. Sem ação, o VoC é apenas pesquisa.</div>
+      </div>
+      <div class="voc-def-card" style="border-left:3px solid #003D7A">
+        <div class="voc-def-icon">✅</div>
+        <div class="voc-def-title">4. Validação</div>
+        <div class="voc-def-text">Medição do impacto das ações na próxima rodada de coleta. O score melhorou? O gap foi fechado? O ciclo recomeça.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="voc-tab-content" id="tab-resultado">
+    <div class="voc-def-grid">
+      <div class="voc-def-card">
+        <div class="voc-def-icon">📁</div>
+        <div class="voc-def-title">Foundation de dados</div>
+        <div class="voc-def-text">Base histórica de percepções dos clientes internos, organizada por jornada e período insumo para decisões estratégicas e priorização de roadmap.</div>
+      </div>
+      <div class="voc-def-card">
+        <div class="voc-def-icon">📈</div>
+        <div class="voc-def-title">Score de evolução por jornada</div>
+        <div class="voc-def-text">Cada jornada tem seu score de satisfação monitorado ao longo do tempo. Quedas geram alertas; melhoras validam as ações tomadas.</div>
+      </div>
+      <div class="voc-def-card">
+        <div class="voc-def-icon">🏆</div>
+        <div class="voc-def-title">Redução de retrabalho e fricção</div>
+        <div class="voc-def-text">Áreas que implementam VoC relatam queda de 20–40% em retrabalho ao resolver as causas raiz antes que se tornem incidentes recorrentes.</div>
+      </div>
+      <div class="voc-def-card">
+        <div class="voc-def-icon">🔄</div>
+        <div class="voc-def-title">Melhoria contínua estruturada</div>
+        <div class="voc-def-text">O VoC transforma melhoria contínua de intenção em processo: com dados, dono, ritmo e evidência de resultado.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CICLO INTERATIVO -->
+<div class="voc-cycle-wrap">
+  <h3>Como o ciclo VoC funciona</h3>
+  <div class="voc-cycle">
+    <div class="voc-step active-step" onclick="showStep(0)">
+      <div class="voc-step-circle">👂</div>
+      <div class="voc-step-label">Escutar</div>
+      <div class="voc-step-sub">Coleta</div>
+    </div>
+    <div class="voc-arrow">→</div>
+    <div class="voc-step" onclick="showStep(1)">
+      <div class="voc-step-circle">🔍</div>
+      <div class="voc-step-label">Analisar</div>
+      <div class="voc-step-sub">Gaps</div>
+    </div>
+    <div class="voc-arrow">→</div>
+    <div class="voc-step" onclick="showStep(2)">
+      <div class="voc-step-circle">📌</div>
+      <div class="voc-step-label">Priorizar</div>
+      <div class="voc-step-sub">Impacto</div>
+    </div>
+    <div class="voc-arrow">→</div>
+    <div class="voc-step" onclick="showStep(3)">
+      <div class="voc-step-circle">⚡</div>
+      <div class="voc-step-label">Agir</div>
+      <div class="voc-step-sub">Melhoria</div>
+    </div>
+    <div class="voc-arrow">→</div>
+    <div class="voc-step" onclick="showStep(4)">
+      <div class="voc-step-circle">✅</div>
+      <div class="voc-step-label">Validar</div>
+      <div class="voc-step-sub">Resultado</div>
+    </div>
+    <div class="voc-arrow" style="color:#00C177">↩</div>
+  </div>
+  <div class="voc-step-detail" id="stepDetail">
+    <strong>👂 Escutar:</strong> Envio de surveys (NPS, CSAT ou CES) para clientes internos ao final de cada jornada implantação concluída, chamado resolvido, deploy realizado. Também inclui análise de chamados abertos e entrevistas qualitativas.
+  </div>
+</div>
+
+<!-- EXEMPLOS REAIS TELECOM -->
+<div class="voc-examples">
+  <h3>Exemplos reais no contexto Core Infra & Telecom</h3>
+  <p class="voc-examples-sub">Situações que o VoC captura e transforma em melhoria</p>
+  <div class="voc-ex-grid">
+    <div class="voc-ex-card">
+      <div class="voc-ex-header">
+        <span class="voc-ex-emoji">🏗️</span>
+        <span class="voc-ex-area">Jornada de Implantação</span>
+      </div>
+      <div class="voc-ex-body">
+        <div class="voc-ex-quote">"Sempre que precisamos ativar um novo cliente, o processo tem etapas que dependem de outras áreas e ninguém sabe exatamente onde está o gargalo."</div>
+        <div class="voc-ex-metric">
+          <span class="voc-ex-score-label">NPS da jornada</span>
+          <span class="voc-ex-score score-red">NPS 28 · Crítico</span>
+        </div>
+      </div>
+    </div>
+    <div class="voc-ex-card">
+      <div class="voc-ex-header">
+        <span class="voc-ex-emoji">🦢</span>
+        <span class="voc-ex-area">Jornada Tsuru</span>
+      </div>
+      <div class="voc-ex-body">
+        <div class="voc-ex-quote">"O deploy na plataforma é rápido, mas quando algo falha, o tempo de diagnóstico é alto porque a documentação de troubleshooting é dispersa."</div>
+        <div class="voc-ex-metric">
+          <span class="voc-ex-score-label">CSAT da jornada</span>
+          <span class="voc-ex-score score-yellow">CSAT 62% · Atenção</span>
+        </div>
+      </div>
+    </div>
+    <div class="voc-ex-card">
+      <div class="voc-ex-header">
+        <span class="voc-ex-emoji">🌐</span>
+        <span class="voc-ex-area">Jornada de Redes</span>
+      </div>
+      <div class="voc-ex-body">
+        <div class="voc-ex-quote">"A configuração em si é boa, mas o acompanhamento pós-implantação não existe. Precisamos ficar abrindo chamado pra saber se está tudo certo."</div>
+        <div class="voc-ex-metric">
+          <span class="voc-ex-score-label">CES da jornada</span>
+          <span class="voc-ex-score score-yellow">CES 3.2 · Moderado</span>
+        </div>
+      </div>
+    </div>
+    <div class="voc-ex-card">
+      <div class="voc-ex-header">
+        <span class="voc-ex-emoji">⚙️</span>
+        <span class="voc-ex-area">Jornada OSS</span>
+      </div>
+      <div class="voc-ex-body">
+        <div class="voc-ex-quote">"Os sistemas de suporte funcionam bem no dia a dia, mas as integrações entre OSS e BSS ainda geram retrabalho manual nas exceções."</div>
+        <div class="voc-ex-metric">
+          <span class="voc-ex-score-label">NPS da jornada</span>
+          <span class="voc-ex-score score-green">NPS 51 · Bom</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SEM vs COM VoC -->
+<div class="voc-compare">
+  <h3>Sem VoC × Com VoC</h3>
+  <div class="compare-grid">
+    <div class="compare-col">
+      <div class="compare-col-header sem">❌ Sem programa VoC</div>
+      <div class="compare-col-body">
+        <div class="compare-item"><span class="compare-icon">🔇</span>Feedback chega apenas via reclamação formal ou incidente</div>
+        <div class="compare-item"><span class="compare-icon">🌫️</span>Gaps de experiência invisíveis até virarem problema</div>
+        <div class="compare-item"><span class="compare-icon">🎲</span>Priorização de melhorias baseada em percepção, não em dados</div>
+        <div class="compare-item"><span class="compare-icon">📋</span>Reuniões sem evidências objetivas de satisfação</div>
+        <div class="compare-item"><span class="compare-icon">🔁</span>Retrabalho recorrente sem diagnóstico de causa raiz</div>
+      </div>
+    </div>
+    <div class="compare-col">
+      <div class="compare-col-header com">✅ Com programa VoC</div>
+      <div class="compare-col-body">
+        <div class="compare-item"><span class="compare-icon">📡</span>Escuta contínua e estruturada em todas as jornadas</div>
+        <div class="compare-item"><span class="compare-icon">🔦</span>Problemas identificados antes de virarem incidentes</div>
+        <div class="compare-item"><span class="compare-icon">📊</span>Decisões baseadas em score, gap e tendência por jornada</div>
+        <div class="compare-item"><span class="compare-icon">📈</span>Rituais de gestão com dados objetivos de satisfação</div>
+        <div class="compare-item"><span class="compare-icon">✅</span>Melhorias priorizadas por impacto e validadas por resultado</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// TABS
+function showTab(id) {
+  document.querySelectorAll('.voc-tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.voc-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+// CICLO
+const stepTexts = [
+  '<strong>👂 Escutar:</strong> Envio de surveys (NPS, CSAT ou CES) para clientes internos ao final de cada jornada implantação concluída, chamado resolvido, deploy realizado. Também inclui análise de chamados abertos e entrevistas qualitativas.',
+  '<strong>🔍 Analisar:</strong> Os dados coletados são agrupados por jornada e dimensão (tempo, qualidade, comunicação). Padrões e recorrências revelam onde os gaps são estruturais e não apenas casos pontuais.',
+  '<strong>📌 Priorizar:</strong> Nem todo gap tem o mesmo impacto. A priorização cruza frequência do problema × impacto no negócio × esforço de resolução. As top prioridades viram planos de ação com dono e prazo.',
+  '<strong>⚡ Agir:</strong> Cada gap priorizado recebe um plano de ação com responsável, prazo e critério de sucesso. Sem ação, o VoC é apenas pesquisa a ação é onde o valor é gerado.',
+  '<strong>✅ Validar:</strong> Na próxima rodada de coleta, o score da jornada é reavaliado. O gap foi fechado? O NPS subiu? O resultado valida a ação e demonstra o ROI do programa. Então o ciclo recomeça.'
+];
+function showStep(idx) {
+  document.querySelectorAll('.voc-step').forEach((s,i) => s.classList.toggle('active-step', i===idx));
+  document.getElementById('stepDetail').innerHTML = stepTexts[idx];
+}
+
+
+</script>
+</div>
+
+<!-- ══════════════════════════════ JORNADAS ══════════════════════════════ -->
+<div class="page-section" id="sec-jornadas">
+  <div class="content-wrap">
+    <div class="section-eyebrow"><span class="etapa-badge">KR2 · Etapa 01</span><div class="etapa-divider"></div></div>
+    <h2 class="content-title">Mapeamento das jornadas</h2>
+    <p class="content-intro">O mapeamento de jornadas é o alicerce de todo o programa VoC. Sem entender como o cliente interno percorre cada processo, qualquer pesquisa de satisfação mede o lugar errado.</p>
+
+    <div class="blocos">
+      <div class="bloco">
+        <div class="voc-def-icon" style="font-size:24px;margin-bottom:8px">🔍</div>
+        <div class="bloco-title" style="margin-bottom:8px">Por que mapear antes de medir?</div>
+        <p class="bloco-desc">Perguntar "você está satisfeito?" sem saber quais etapas o cliente percorreu é como tirar uma foto no escuro. O mapeamento ilumina o caminho: revela quais etapas existem, onde ocorrem handoffs, quais sistemas são usados e onde a fricção costuma aparecer. Só com esse mapa é possível formular as perguntas certas e atribuir os resultados ao ponto certo da jornada.</p>
+      </div>
+
+      <div class="bloco">
+        <div class="voc-def-icon" style="font-size:24px;margin-bottom:8px">🏗️</div>
+        <div class="bloco-title" style="margin-bottom:8px">O que o mapeamento entrega</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px">
+          <div style="background:var(--bg);border-radius:10px;padding:14px">
+            <div style="font-size:13px;font-weight:600;color:#0050A0;margin-bottom:6px">📋 Inventário completo</div>
+            <div style="font-size:13px;color:var(--text-muted)">Visibilidade de todas as jornadas ativas nas áreas de Core Infra e Telecom, com etapas, atores e sistemas envolvidos.</div>
+          </div>
+          <div style="background:var(--bg);border-radius:10px;padding:14px">
+            <div style="font-size:13px;font-weight:600;color:#0050A0;margin-bottom:6px">🔥 Pontos de dor visíveis</div>
+            <div style="font-size:13px;color:var(--text-muted)">Identificação dos momentos de maior fricção, atrasos e retrabalho antes mesmo de qualquer pesquisa formal.</div>
+          </div>
+          <div style="background:var(--bg);border-radius:10px;padding:14px">
+            <div style="font-size:13px;font-weight:600;color:#0050A0;margin-bottom:6px">🎯 Perguntas certas</div>
+            <div style="font-size:13px;color:var(--text-muted)">Com o mapa em mãos, o survey de VoC é desenhado para medir o que realmente importa em cada etapa da jornada.</div>
+          </div>
+          <div style="background:var(--bg);border-radius:10px;padding:14px">
+            <div style="font-size:13px;font-weight:600;color:#0050A0;margin-bottom:6px">📍 Priorização de esforço</div>
+            <div style="font-size:13px;color:var(--text-muted)">Nem toda jornada tem o mesmo impacto. O mapeamento permite focar as primeiras melhorias onde a dor é maior.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bloco">
+        <div class="voc-def-icon" style="font-size:24px;margin-bottom:8px">💡</div>
+        <div class="bloco-title" style="margin-bottom:8px">Benefícios diretos para Core Infra e Telecom</div>
+        <div style="display:flex;flex-direction:column;gap:10px;margin-top:8px">
+          <div style="display:flex;align-items:flex-start;gap:12px;font-size:13px">
+            <span style="background:#EEF4FF;color:#0050A0;border-radius:50%;width:24px;height:24px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-weight:700;font-size:11px">1</span>
+            <div><strong>Redução de retrabalho:</strong> <span style="color:var(--text-muted)">Ao identificar onde os processos têm handoffs mal definidos, é possível corrigir a causa raiz antes que ela gere incidentes recorrentes.</span></div>
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:12px;font-size:13px">
+            <span style="background:#EEF4FF;color:#0050A0;border-radius:50%;width:24px;height:24px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-weight:700;font-size:11px">2</span>
+            <div><strong>Alinhamento entre áreas:</strong> <span style="color:var(--text-muted)">O mapeamento cria uma visão compartilhada da jornada entre todos os times envolvidos, reduzindo ruídos e desalinhamentos.</span></div>
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:12px;font-size:13px">
+            <span style="background:#EEF4FF;color:#0050A0;border-radius:50%;width:24px;height:24px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-weight:700;font-size:11px">3</span>
+            <div><strong>Base para o VoC:</strong> <span style="color:var(--text-muted)">É o insumo central do programa. Sem o mapa, o VoC não sabe onde perguntar, o que medir nem como interpretar os resultados.</span></div>
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:12px;font-size:13px">
+            <span style="background:#EEF4FF;color:#0050A0;border-radius:50%;width:24px;height:24px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-weight:700;font-size:11px">4</span>
+            <div><strong>Melhoria contínua estruturada:</strong> <span style="color:var(--text-muted)">Com jornadas documentadas, cada ciclo de melhoria sabe exatamente qual etapa foi otimizada e qual o impacto esperado.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bloco" style="background:var(--globo-red-bg);border-color:var(--globo-red-border)">
+        <div style="font-size:13px;color:#003D7A;line-height:1.7">
+          <strong>Em resumo:</strong> O mapeamento de jornadas não é uma etapa burocrática. É o momento em que a área para, olha para dentro e entende de verdade como os clientes internos vivenciam seus serviços. Essa clareza é o que torna todo o resto do programa VoC possível e eficaz.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════ METODOLOGIA ══════════════════════════════ -->
+<div class="page-section" id="sec-metodologia">
+  <div class="content-wrap">
+    <div class="section-eyebrow"><span class="etapa-badge">KR2 · Etapa 02</span><div class="etapa-divider"></div></div>
+    <h2 class="content-title">Metodologia de coleta VoC</h2>
+    <p class="content-intro">Múltiplos canais de escuta transformam feedbacks dispersos em um ranking de dores estruturado, que guia os planos de ação com dados objetivos e priorizados por impacto.</p>
+  </div>
+
+  <!-- CICLO VISUAL -->
+  <div style="background:var(--white);border-bottom:1px solid var(--border);padding:40px 60px">
+    <h3 style="font-family:'Playfair Display',serif;font-size:18px;font-weight:700;margin-bottom:6px;letter-spacing:-0.01em">Ciclo VoC</h3>
+    <p style="font-size:13px;color:var(--text-muted);margin-bottom:32px">Clique em cada etapa para entender o que acontece</p>
+
+    <div style="display:flex;align-items:center;gap:40px;flex-wrap:wrap;justify-content:center">
+
+      <!-- DONUT CSS -->
+      <div style="position:relative;width:260px;height:260px;flex-shrink:0">
+        <svg viewBox="0 0 260 260" width="260" height="260">
+          <defs>
+            <filter id="sh"><feDropShadow dx="0" dy="1" stdDeviation="2" flood-opacity="0.08"/></filter>
+          </defs>
+
+          <!-- Fundo cinza anel -->
+          <circle cx="130" cy="130" r="100" fill="none" stroke="#E8E4DC" stroke-width="32"/>
+
+          <!-- 01 Pesquisa — azul escuro · topo direito · 72° -->
+          <circle cx="130" cy="130" r="100" fill="none" stroke="#003D7A" stroke-width="32"
+            stroke-dasharray="125.6 502.4" stroke-dashoffset="0"
+            stroke-linecap="butt" id="seg0" style="cursor:pointer;transition:stroke-width .2s" onclick="selectCiclo(0)"
+            transform="rotate(-90 130 130)"/>
+
+          <!-- 02 Análise — verde escuro · 72° -->
+          <circle cx="130" cy="130" r="100" fill="none" stroke="#00956A" stroke-width="32"
+            stroke-dasharray="125.6 502.4" stroke-dashoffset="-125.6"
+            stroke-linecap="butt" id="seg1" style="cursor:pointer;transition:stroke-width .2s" onclick="selectCiclo(1)"
+            transform="rotate(-90 130 130)"/>
+
+          <!-- 03 Planos de Ação — azul médio · 72° -->
+          <circle cx="130" cy="130" r="100" fill="none" stroke="#0050A0" stroke-width="32"
+            stroke-dasharray="125.6 502.4" stroke-dashoffset="-251.2"
+            stroke-linecap="butt" id="seg2" style="cursor:pointer;transition:stroke-width .2s" onclick="selectCiclo(2)"
+            transform="rotate(-90 130 130)"/>
+
+          <!-- 04 Divulgação — verde médio · 72° -->
+          <circle cx="130" cy="130" r="100" fill="none" stroke="#00C177" stroke-width="32"
+            stroke-dasharray="125.6 502.4" stroke-dashoffset="-376.8"
+            stroke-linecap="butt" id="seg3" style="cursor:pointer;transition:stroke-width .2s" onclick="selectCiclo(3)"
+            transform="rotate(-90 130 130)"/>
+
+          <!-- 05 Melhoria Contínua — azul claro · 72° -->
+          <circle cx="130" cy="130" r="100" fill="none" stroke="#0E7AC4" stroke-width="32"
+            stroke-dasharray="125.6 502.4" stroke-dashoffset="-502.4"
+            stroke-linecap="butt" id="seg4" style="cursor:pointer;transition:stroke-width .2s" onclick="selectCiclo(4)"
+            transform="rotate(-90 130 130)"/>
+
+          <!-- Centro branco -->
+          <circle cx="130" cy="130" r="82" fill="white"/>
+          <text x="130" y="122" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="400" fill="#6B6B6B">Ciclo</text>
+          <text x="130" y="136" text-anchor="middle" font-family="Playfair Display,serif" font-size="15" font-weight="700" fill="#1A1A1A" id="ciclo-center-title">VoC</text>
+          <text x="130" y="152" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" font-weight="500" fill="#0050A0" id="ciclo-center-num">Clique para explorar</text>
+        </svg>
+      </div>
+
+      <!-- LEGENDA CLICÁVEL + DETALHE -->
+      <div style="flex:1;min-width:240px;max-width:400px;display:flex;flex-direction:column;gap:6px">
+        <div id="leg0" onclick="selectCiclo(0)" style="display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:10px;cursor:pointer;border:2px solid #003D7A;background:#EEF4FF;transition:all .2s">
+          <div style="width:12px;height:12px;border-radius:3px;background:#003D7A;flex-shrink:0"></div>
+          <span style="font-size:13px;font-weight:600;color:#003D7A">01 · Pesquisa</span>
+        </div>
+        <div id="leg1" onclick="selectCiclo(1)" style="display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:10px;cursor:pointer;border:1px solid var(--border);background:var(--bg);transition:all .2s">
+          <div style="width:12px;height:12px;border-radius:3px;background:#00956A;flex-shrink:0"></div>
+          <span style="font-size:13px;font-weight:500;color:var(--text-muted)">02 · Análise</span>
+        </div>
+        <div id="leg2" onclick="selectCiclo(2)" style="display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:10px;cursor:pointer;border:1px solid var(--border);background:var(--bg);transition:all .2s">
+          <div style="width:12px;height:12px;border-radius:3px;background:#0050A0;flex-shrink:0"></div>
+          <span style="font-size:13px;font-weight:500;color:var(--text-muted)">03 · Planos de Ação</span>
+        </div>
+        <div id="leg3" onclick="selectCiclo(3)" style="display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:10px;cursor:pointer;border:1px solid var(--border);background:var(--bg);transition:all .2s">
+          <div style="width:12px;height:12px;border-radius:3px;background:#00C177;flex-shrink:0"></div>
+          <span style="font-size:13px;font-weight:500;color:var(--text-muted)">04 · Divulgação</span>
+        </div>
+        <div id="leg4" onclick="selectCiclo(4)" style="display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:10px;cursor:pointer;border:1px solid var(--border);background:var(--bg);transition:all .2s">
+          <div style="width:12px;height:12px;border-radius:3px;background:#0E7AC4;flex-shrink:0"></div>
+          <span style="font-size:13px;font-weight:500;color:var(--text-muted)">05 · Melhoria Contínua</span>
+        </div>
+
+        <!-- Detalhe -->
+        <div id="ciclo-detail" style="margin-top:8px;background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:16px 18px">
+          <div id="ciclo-desc" style="font-size:13px;color:var(--text-muted);line-height:1.7;margin-bottom:12px">Coleta de feedbacks via surveys (NPS, CSAT, CES), bots conversacionais, análise de chamados e entrevistas. Cada canal captura um tipo diferente de dor.</div>
+          <div id="ciclo-canais" style="display:flex;flex-wrap:wrap;gap:5px">
+            <span style="font-size:11px;padding:3px 9px;border-radius:100px;background:#EEF4FF;color:#003D7A;border:1px solid #BDD4F5">📋 Surveys</span>
+            <span style="font-size:11px;padding:3px 9px;border-radius:100px;background:#EEF4FF;color:#003D7A;border:1px solid #BDD4F5">🤖 Bots</span>
+            <span style="font-size:11px;padding:3px 9px;border-radius:100px;background:#EEF4FF;color:#003D7A;border:1px solid #BDD4F5">🎫 Chamados</span>
+            <span style="font-size:11px;padding:3px 9px;border-radius:100px;background:#EEF4FF;color:#003D7A;border:1px solid #BDD4F5">🗣️ Entrevistas</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CANAIS DE CAPTURA -->
+  <div style="background:var(--bg);border-bottom:1px solid var(--border);padding:40px 60px">
+    <h3 style="font-family:'Playfair Display',serif;font-size:18px;font-weight:700;margin-bottom:6px;letter-spacing:-0.01em">Canais de captura de dores</h3>
+    <p style="font-size:13px;color:var(--text-muted);margin-bottom:24px">Mais de um canal de escuta garante que nenhuma dor fique invisível</p>
+
+    <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px">
+      <div class="bloco" style="padding:20px">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px">
+          <div style="width:40px;height:40px;border-radius:10px;background:#EEF4FF;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0">📋</div>
+          <div>
+            <div style="font-size:13px;font-weight:600">Surveys estruturados</div>
+            <div style="font-size:11px;color:var(--text-muted)">NPS · CSAT · CES</div>
+          </div>
+        </div>
+        <p class="bloco-desc" style="margin:0">Pesquisas periódicas enviadas por área. Medem satisfação, esforço percebido e identificam gaps nas jornadas de cada gerência. Rápidos, comparáveis e rastreáveis ao longo do tempo.</p>
+      </div>
+
+      <div class="bloco" style="padding:20px">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px">
+          <div style="width:40px;height:40px;border-radius:10px;background:#EEF4FF;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0">🤖</div>
+          <div>
+            <div style="font-size:13px;font-weight:600">Bots conversacionais</div>
+            <div style="font-size:11px;color:var(--text-muted)">Teams · Portal</div>
+          </div>
+        </div>
+        <p class="bloco-desc" style="margin:0">Bots integrados aos canais de comunicação da empresa coletam feedback de forma leve e contextual, sem interromper o fluxo de trabalho. Capturam dores espontâneas no momento em que surgem.</p>
+      </div>
+
+      <div class="bloco" style="padding:20px">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px">
+          <div style="width:40px;height:40px;border-radius:10px;background:#EEF4FF;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0">🎫</div>
+          <div>
+            <div style="font-size:13px;font-weight:600">Análise de chamados</div>
+            <div style="font-size:11px;color:var(--text-muted)">ITSM · ServiceNow · Jira</div>
+          </div>
+        </div>
+        <p class="bloco-desc" style="margin:0">Mineração dos tickets abertos para identificar padrões de reclamação, temas recorrentes e áreas com maior volume de incidentes. Transforma dados operacionais já existentes em insumo para o VoC.</p>
+      </div>
+
+      <div class="bloco" style="padding:20px">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px">
+          <div style="width:40px;height:40px;border-radius:10px;background:#EEF4FF;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0">🗣️</div>
+          <div>
+            <div style="font-size:13px;font-weight:600">Entrevistas qualitativas</div>
+            <div style="font-size:11px;color:var(--text-muted)">Por jornada · Semestral</div>
+          </div>
+        </div>
+        <p class="bloco-desc" style="margin:0">Entrevistas com lideranças e usuários-chave de cada área para capturar oportunidades de melhoria que os dados quantitativos não conseguem revelar. Essenciais para transformar percepções em iniciativas concretas.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- RANKING DE DORES -->
+  <div style="background:var(--white);padding:40px 60px">
+    <h3 style="font-family:'Playfair Display',serif;font-size:18px;font-weight:700;margin-bottom:6px;letter-spacing:-0.01em">Do feedback ao ranking de dores</h3>
+    <p style="font-size:13px;color:var(--text-muted);margin-bottom:24px">O objetivo final de todos os canais de coleta: um ranking objetivo que guia os planos de ação</p>
+
+    <!-- FLUXO -->
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:28px">
+      <div style="background:#EEF4FF;border:1px solid #BDD4F5;border-radius:10px;padding:12px 16px;text-align:center;flex:1;min-width:100px">
+        <div style="font-size:18px;margin-bottom:4px">📡</div>
+        <div style="font-size:11px;font-weight:600;color:#003D7A">Múltiplos<br>canais</div>
+      </div>
+      <div style="font-size:20px;color:#BDD4F5">→</div>
+      <div style="background:#EEF4FF;border:1px solid #BDD4F5;border-radius:10px;padding:12px 16px;text-align:center;flex:1;min-width:100px">
+        <div style="font-size:18px;margin-bottom:4px">🔀</div>
+        <div style="font-size:11px;font-weight:600;color:#003D7A">Consolidação<br>de dados</div>
+      </div>
+      <div style="font-size:20px;color:#BDD4F5">→</div>
+      <div style="background:#EEF4FF;border:1px solid #BDD4F5;border-radius:10px;padding:12px 16px;text-align:center;flex:1;min-width:100px">
+        <div style="font-size:18px;margin-bottom:4px">📊</div>
+        <div style="font-size:11px;font-weight:600;color:#003D7A">Score por<br>jornada</div>
+      </div>
+      <div style="font-size:20px;color:#BDD4F5">→</div>
+      <div style="background:#003D7A;border:1px solid #003D7A;border-radius:10px;padding:12px 16px;text-align:center;flex:1;min-width:100px">
+        <div style="font-size:18px;margin-bottom:4px">🏆</div>
+        <div style="font-size:11px;font-weight:600;color:white">Ranking<br>de dores</div>
+      </div>
+      <div style="font-size:20px;color:#BDD4F5">→</div>
+      <div style="background:#00956A;border:1px solid #00956A;border-radius:10px;padding:12px 16px;text-align:center;flex:1;min-width:100px">
+        <div style="font-size:18px;margin-bottom:4px">⚡</div>
+        <div style="font-size:11px;font-weight:600;color:white">Planos de<br>ação</div>
+      </div>
+    </div>
+
+    <!-- RANKING EXEMPLO -->
+    <div style="border:1px solid var(--border);border-radius:12px;overflow:hidden">
+      <div style="background:#003D7A;color:white;padding:12px 20px;font-size:12px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase">Exemplo: ranking de dores por jornada</div>
+      <div style="padding:4px 0">
+        <div style="display:grid;grid-template-columns:32px 1fr 90px 80px;gap:12px;align-items:center;padding:12px 20px;border-bottom:1px solid var(--border-light)">
+          <div style="font-size:13px;font-weight:700;color:#991B1B;text-align:center">1°</div>
+          <div><div style="font-size:13px;font-weight:500">Implantação: tempo de ativação entre etapas</div><div style="font-size:11px;color:var(--text-muted)">Jornada de Implantação · 47 feedbacks</div></div>
+          <div style="text-align:right"><span style="font-size:12px;font-weight:600;background:#FEF2F2;color:#991B1B;padding:3px 10px;border-radius:100px">NPS 28</span></div>
+          <div style="background:#FEE2E2;border-radius:6px;height:8px"><div style="background:#EF4444;border-radius:6px;height:100%;width:90%"></div></div>
+        </div>
+        <div style="display:grid;grid-template-columns:32px 1fr 90px 80px;gap:12px;align-items:center;padding:12px 20px;border-bottom:1px solid var(--border-light)">
+          <div style="font-size:13px;font-weight:700;color:#92400E;text-align:center">2°</div>
+          <div><div style="font-size:13px;font-weight:500">Tsuru: documentação de troubleshooting dispersa</div><div style="font-size:11px;color:var(--text-muted)">Jornada Tsuru · 31 feedbacks</div></div>
+          <div style="text-align:right"><span style="font-size:12px;font-weight:600;background:#FFFBEB;color:#92400E;padding:3px 10px;border-radius:100px">CSAT 62%</span></div>
+          <div style="background:#FEF3C7;border-radius:6px;height:8px"><div style="background:#F59E0B;border-radius:6px;height:100%;width:65%"></div></div>
+        </div>
+        <div style="display:grid;grid-template-columns:32px 1fr 90px 80px;gap:12px;align-items:center;padding:12px 20px;border-bottom:1px solid var(--border-light)">
+          <div style="font-size:13px;font-weight:700;color:#92400E;text-align:center">3°</div>
+          <div><div style="font-size:13px;font-weight:500">Redes: ausência de acompanhamento pós-entrega</div><div style="font-size:11px;color:var(--text-muted)">Jornada de Redes · 28 feedbacks</div></div>
+          <div style="text-align:right"><span style="font-size:12px;font-weight:600;background:#FFFBEB;color:#92400E;padding:3px 10px;border-radius:100px">CES 3.2</span></div>
+          <div style="background:#FEF3C7;border-radius:6px;height:8px"><div style="background:#F59E0B;border-radius:6px;height:100%;width:55%"></div></div>
+        </div>
+        <div style="display:grid;grid-template-columns:32px 1fr 90px 80px;gap:12px;align-items:center;padding:12px 20px">
+          <div style="font-size:13px;font-weight:700;color:#166534;text-align:center">4°</div>
+          <div><div style="font-size:13px;font-weight:500">OSS: integrações manuais entre OSS e BSS</div><div style="font-size:11px;color:var(--text-muted)">Jornada OSS · 19 feedbacks</div></div>
+          <div style="text-align:right"><span style="font-size:12px;font-weight:600;background:#F0FDF4;color:#166534;padding:3px 10px;border-radius:100px">NPS 51</span></div>
+          <div style="background:#DCFCE7;border-radius:6px;height:8px"><div style="background:#22C55E;border-radius:6px;height:100%;width:35%"></div></div>
+        </div>
+      </div>
+    </div>
+    <p style="font-size:12px;color:var(--text-light);margin-top:10px">* Exemplo ilustrativo. Os dados reais serão gerados após o início das coletas.</p>
+  </div>
+
+  <script>
+  const cicloData = [
+    {
+      title: 'Pesquisa', color: '#003D7A',
+      desc: 'Coleta de feedbacks via surveys (NPS, CSAT, CES), bots conversacionais, análise de chamados e entrevistas. Cada canal captura um tipo diferente de dor e percepção do cliente interno.',
+      tags: ['📋 Surveys', '🤖 Bots', '🎫 Chamados', '🗣️ Entrevistas']
+    },
+    {
+      title: 'Análise', color: '#00956A',
+      desc: 'Os dados coletados são agrupados e categorizados por jornada. Padrões e recorrências revelam onde os gaps são estruturais. Aqui o feedback vira dado, e o dado vira insight acionável.',
+      tags: ['📊 Categorização', '🔍 Padrões', '📈 Score por jornada', '⚠️ Alertas de gap']
+    },
+    {
+      title: 'Planos de Ação', color: '#0050A0',
+      desc: 'O ranking de dores é convertido em planos de ação com dono, prazo e critério de sucesso. As prioridades mais críticas recebem atenção imediata das áreas responsáveis.',
+      tags: ['🏆 Ranking de dores', '👤 Dono da ação', '📅 Prazo definido', '✅ Critério de sucesso']
+    },
+    {
+      title: 'Divulgação', color: '#00C177',
+      desc: 'Resultados e planos de ação são comunicados de forma transparente para as áreas. Essa visibilidade cria senso de responsabilidade compartilhada e reforça a cultura de escuta.',
+      tags: ['📢 Comunicação', '📋 Relatório de gaps', '🤝 Alinhamento', '📌 Visibilidade']
+    },
+    {
+      title: 'Melhoria Contínua', color: '#0E7AC4',
+      desc: 'Na próxima rodada de coleta, os scores são reavaliados. As ações tomadas reduziram os gaps? O NPS subiu? Os resultados validam o ciclo e alimentam uma nova rodada de pesquisa.',
+      tags: ['🔄 Reavaliação', '📈 Evolução do score', '✅ Validação', '🔁 Novo ciclo']
+    }
+  ];
+
+  const segColors = ['#003D7A','#00956A','#0050A0','#00C177','#0E7AC4'];
+  let currentCiclo = 0;
+
+  function selectCiclo(idx) {
+    currentCiclo = idx;
+    const d = cicloData[idx];
+
+    // centro do donut
+    document.getElementById('ciclo-center-title').textContent = d.title;
+    document.getElementById('ciclo-center-num').textContent = '0' + (idx+1);
+    document.getElementById('ciclo-center-num').setAttribute('fill', d.color);
+
+    // detalhe
+    document.getElementById('ciclo-desc').textContent = d.desc;
+    document.getElementById('ciclo-canais').innerHTML = d.tags.map(t =>
+      `<span style="font-size:11px;padding:3px 9px;border-radius:100px;background:#EEF4FF;color:#003D7A;border:1px solid #BDD4F5">${t}</span>`
+    ).join('');
+
+    // segmentos — engrossar o ativo
+    for (let i = 0; i < 5; i++) {
+      const seg = document.getElementById('seg' + i);
+      seg.setAttribute('stroke-width', i === idx ? '42' : '32');
+      seg.setAttribute('stroke', segColors[i]);
+    }
+
+    // legendas
+    for (let i = 0; i < 5; i++) {
+      const leg = document.getElementById('leg' + i);
+      if (i === idx) {
+        leg.style.border = '2px solid ' + segColors[i];
+        leg.style.background = '#EEF4FF';
+        leg.querySelector('span').style.color = segColors[i];
+        leg.querySelector('span').style.fontWeight = '600';
+      } else {
+        leg.style.border = '1px solid var(--color-border-tertiary, #E8E4DC)';
+        leg.style.background = 'var(--bg, #F7F5F0)';
+        leg.querySelector('span').style.color = '#6B6B6B';
+        leg.querySelector('span').style.fontWeight = '500';
+      }
+    }
+  }
+
+  // inicia selecionado
+  selectCiclo(0);
+  </script>
+</div>
+
+<!-- ══════════════════════════════ MÉTRICAS ══════════════════════════════ -->
+<div class="page-section" id="sec-metricas">
+<style>
+.met-band {
+  background: linear-gradient(135deg, #003D7A 0%, #0050A0 60%, #0066CC 100%);
+  color: white; padding: 40px 60px 36px; position: relative; overflow: hidden;
+}
+.met-band::after { content:''; position:absolute; right:-40px; bottom:-60px; width:220px; height:220px; border-radius:50%; background:rgba(0,193,119,0.1); }
+.met-band h2 { font-family:'Playfair Display',serif; font-size:28px; font-weight:900; letter-spacing:-0.02em; margin-bottom:8px; }
+.met-band p { font-size:14px; opacity:.85; max-width:520px; line-height:1.7; font-weight:300; }
+.met-band-badge { display:inline-flex; align-items:center; gap:6px; background:rgba(0,193,119,0.2); border:1px solid rgba(0,193,119,0.35); color:#00C177; font-size:11px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; padding:4px 13px; border-radius:100px; margin-bottom:18px; }
+
+.met-block { padding: 40px 60px; border-bottom: 1px solid var(--border); }
+.met-block:last-child { border-bottom: none; }
+.met-block-title { font-family:'Playfair Display',serif; font-size:19px; font-weight:700; letter-spacing:-0.01em; margin-bottom:4px; }
+.met-block-sub { font-size:13px; color:var(--text-muted); margin-bottom:24px; max-width:580px; line-height:1.65; }
+
+/* RANKING */
+.rank-row { display:grid; grid-template-columns:36px 1fr 96px; gap:12px; align-items:center; padding:13px 18px; border-bottom:1px solid var(--border-light); background:var(--white); }
+.rank-row:last-child { border-bottom:none; }
+.rank-pos { font-size:14px; font-weight:700; text-align:center; }
+.rank-bar-wrap { margin-top:5px; height:5px; border-radius:3px; background:var(--bg); }
+.rank-bar { height:100%; border-radius:3px; }
+
+/* NPS BEFORE/AFTER */
+.nps-grid { display:grid; grid-template-columns:1fr 40px 1fr; gap:0; align-items:center; }
+.nps-col { border-radius:12px; overflow:hidden; border:1px solid var(--border); }
+.nps-col-head { padding:12px 18px; font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
+.nps-col-head.before { background:#F8F9FB; color:var(--text-muted); }
+.nps-col-head.after { background:#EEF4FF; color:#003D7A; }
+.nps-col-body { padding:16px 18px; background:var(--white); }
+.nps-score { font-family:'Playfair Display',serif; font-size:40px; font-weight:900; line-height:1; margin-bottom:4px; }
+.nps-score.bad { color:#EF4444; }
+.nps-score.good { color:#0050A0; }
+.nps-label { font-size:11px; color:var(--text-muted); margin-bottom:14px; }
+.nps-bar-track { height:8px; border-radius:4px; background:var(--bg); margin-bottom:8px; }
+.nps-bar-fill { height:100%; border-radius:4px; transition:width 1s ease; }
+.nps-arrow { text-align:center; font-size:22px; color:#0050A0; font-weight:700; }
+.nps-delta { display:inline-flex; align-items:center; gap:4px; background:#F0FDF4; color:#166534; border:1px solid #86EFAC; border-radius:100px; font-size:12px; font-weight:600; padding:3px 10px; margin-top:6px; }
+
+/* COMPARATIVO */
+.comp-row { display:grid; grid-template-columns:130px 1fr 52px; gap:10px; align-items:center; padding:10px 0; border-bottom:1px solid var(--border-light); }
+.comp-row:last-child { border-bottom:none; }
+.comp-area { font-size:12px; font-weight:500; color:var(--text); }
+.comp-track { height:10px; border-radius:5px; background:var(--bg); }
+.comp-fill { height:100%; border-radius:5px; }
+.comp-val { font-size:12px; font-weight:600; text-align:right; }
+
+/* SCORE EVOLUCAO */
+.score-chart { position:relative; height:120px; }
+.score-chart svg { width:100%; height:100%; overflow:visible; }
+.score-period { display:flex; justify-content:space-between; margin-top:6px; }
+.score-period span { font-size:10px; color:var(--text-light); }
+</style>
+
+<!-- HEADER -->
+<div class="met-band">
+  <div class="met-band-badge">KR2 · Etapa 03</div>
+  <h2>Métricas e gaps</h2>
+  <p>Os dados coletados pelo VoC geram indicadores concretos: ranking de dores por prioridade, evolução do NPS antes e depois das ações, comparativo entre áreas e score de progresso por jornada.</p>
+</div>
+
+<!-- 1. RANKING DE DORES -->
+<div class="met-block" style="background:var(--white)">
+  <div class="met-block-title">🏆 Ranking de dores</div>
+  <div class="met-block-sub">Os feedbacks de todos os canais são consolidados e priorizados por frequência e impacto. O ranking orienta quais problemas atacar primeiro — sem achismo.</div>
+
+  <div style="border:1px solid var(--border);border-radius:12px;overflow:hidden">
+    <div style="background:#003D7A;color:white;padding:11px 18px;display:grid;grid-template-columns:36px 1fr 96px;gap:12px;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase">
+      <span>#</span><span>Dor identificada</span><span style="text-align:right">Score</span>
+    </div>
+    <div class="rank-row">
+      <div class="rank-pos" style="color:#DC2626">1°</div>
+      <div>
+        <div style="font-size:13px;font-weight:500;margin-bottom:2px">Implantação: demora entre etapas e falta de visibilidade do status</div>
+        <div style="font-size:11px;color:var(--text-muted)">Jornada de Implantação · 47 feedbacks</div>
+        <div class="rank-bar-wrap"><div class="rank-bar" style="width:92%;background:#EF4444"></div></div>
+      </div>
+      <div style="text-align:right"><span style="font-size:11px;font-weight:700;background:#FEF2F2;color:#991B1B;padding:3px 9px;border-radius:100px">NPS 28</span></div>
+    </div>
+    <div class="rank-row">
+      <div class="rank-pos" style="color:#D97706">2°</div>
+      <div>
+        <div style="font-size:13px;font-weight:500;margin-bottom:2px">Tsuru: documentação de troubleshooting dispersa e desatualizada</div>
+        <div style="font-size:11px;color:var(--text-muted)">Jornada Tsuru · 31 feedbacks</div>
+        <div class="rank-bar-wrap"><div class="rank-bar" style="width:68%;background:#F59E0B"></div></div>
+      </div>
+      <div style="text-align:right"><span style="font-size:11px;font-weight:700;background:#FFFBEB;color:#92400E;padding:3px 9px;border-radius:100px">CSAT 62%</span></div>
+    </div>
+    <div class="rank-row">
+      <div class="rank-pos" style="color:#D97706">3°</div>
+      <div>
+        <div style="font-size:13px;font-weight:500;margin-bottom:2px">Redes: ausência de acompanhamento e comunicação pós-entrega</div>
+        <div style="font-size:11px;color:var(--text-muted)">Jornada de Redes · 28 feedbacks</div>
+        <div class="rank-bar-wrap"><div class="rank-bar" style="width:54%;background:#F59E0B"></div></div>
+      </div>
+      <div style="text-align:right"><span style="font-size:11px;font-weight:700;background:#FFFBEB;color:#92400E;padding:3px 9px;border-radius:100px">CES 3.2</span></div>
+    </div>
+    <div class="rank-row">
+      <div class="rank-pos" style="color:#166534">4°</div>
+      <div>
+        <div style="font-size:13px;font-weight:500;margin-bottom:2px">OSS: integrações manuais entre sistemas geram retrabalho</div>
+        <div style="font-size:11px;color:var(--text-muted)">Jornada OSS · 19 feedbacks</div>
+        <div class="rank-bar-wrap"><div class="rank-bar" style="width:32%;background:#22C55E"></div></div>
+      </div>
+      <div style="text-align:right"><span style="font-size:11px;font-weight:700;background:#F0FDF4;color:#166534;padding:3px 9px;border-radius:100px">NPS 51</span></div>
+    </div>
+  </div>
+  <p style="font-size:11px;color:var(--text-light);margin-top:8px">* Exemplo ilustrativo. Dados reais gerados após início das coletas.</p>
+</div>
+
+<!-- 2. NPS ANTES E DEPOIS -->
+<div class="met-block" style="background:var(--bg)">
+  <div class="met-block-title">📊 NPS antes e depois</div>
+  <div class="met-block-sub">Cada ciclo do VoC gera uma rodada de medição. O comparativo entre períodos mostra se as ações tomadas melhoraram a experiência — e valida o investimento do programa.</div>
+
+  <div style="margin-bottom:16px">
+    <label style="font-size:12px;font-weight:500;color:var(--text-muted);margin-right:8px">Jornada:</label>
+    <select id="nps-select" onchange="updateNPS()" style="font-size:13px;padding:6px 10px;border-radius:8px;border:1px solid var(--border);background:var(--white);color:var(--text)">
+      <option value="0">Implantação</option>
+      <option value="1">Tsuru</option>
+      <option value="2">Redes</option>
+      <option value="3">OSS</option>
+    </select>
+  </div>
+
+  <div class="nps-grid">
+    <div class="nps-col">
+      <div class="nps-col-head before">Antes das ações</div>
+      <div class="nps-col-body">
+        <div class="nps-score bad" id="nps-before-val">28</div>
+        <div class="nps-label">NPS · 1ª medição</div>
+        <div class="nps-bar-track"><div class="nps-bar-fill" id="nps-before-bar" style="width:28%;background:#EF4444"></div></div>
+        <div style="font-size:12px;color:var(--text-muted)" id="nps-before-desc">Alta fricção no processo. Clientes internos frustrados com falta de visibilidade do status.</div>
+      </div>
+    </div>
+    <div class="nps-arrow">→</div>
+    <div class="nps-col">
+      <div class="nps-col-head after">Após ações de melhoria</div>
+      <div class="nps-col-body">
+        <div class="nps-score good" id="nps-after-val">54</div>
+        <div class="nps-label">NPS · 2ª medição</div>
+        <div class="nps-bar-track"><div class="nps-bar-fill" id="nps-after-bar" style="width:54%;background:#0050A0"></div></div>
+        <div style="font-size:12px;color:var(--text-muted)" id="nps-after-desc">Após automação de status e comunicação proativa, satisfação subiu significativamente.</div>
+        <div class="nps-delta" id="nps-delta">↑ +26 pontos</div>
+      </div>
+    </div>
+  </div>
+  <p style="font-size:11px;color:var(--text-light);margin-top:10px">* Valores ilustrativos. Selecione a jornada para ver o comparativo.</p>
+</div>
+
+<!-- 3. COMPARATIVO ENTRE ÁREAS -->
+<div class="met-block" style="background:var(--white)">
+  <div class="met-block-title">🔀 Comparativo entre áreas</div>
+  <div class="met-block-sub">Visão lado a lado do score de satisfação de cada gerência. Permite identificar rapidamente quais áreas estão acima ou abaixo da média e onde concentrar esforços.</div>
+
+  <div style="border:1px solid var(--border);border-radius:12px;background:var(--white);padding:20px 24px">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+      <span style="font-size:12px;font-weight:600;color:var(--text)">Score NPS médio por gerência</span>
+      <span style="font-size:11px;background:#EEF4FF;color:#003D7A;padding:3px 10px;border-radius:100px;border:1px solid #BDD4F5">Última medição</span>
+    </div>
+
+    <div class="comp-row">
+      <div class="comp-area">Cloud & Plataformas</div>
+      <div><div class="comp-track"><div class="comp-fill" style="width:62%;background:#0050A0"></div></div></div>
+      <div class="comp-val" style="color:#0050A0">62</div>
+    </div>
+    <div class="comp-row">
+      <div class="comp-area">Infra & Serviços Ess.</div>
+      <div><div class="comp-track"><div class="comp-fill" style="width:44%;background:#F59E0B"></div></div></div>
+      <div class="comp-val" style="color:#D97706">44</div>
+    </div>
+    <div class="comp-row">
+      <div class="comp-area">Redes & Backbone</div>
+      <div><div class="comp-track"><div class="comp-fill" style="width:38%;background:#EF4444"></div></div></div>
+      <div class="comp-val" style="color:#DC2626">38</div>
+    </div>
+    <div class="comp-row">
+      <div class="comp-area">FinOps & Qualidade</div>
+      <div><div class="comp-track"><div class="comp-fill" style="width:71%;background:#00956A"></div></div></div>
+      <div class="comp-val" style="color:#00956A">71</div>
+    </div>
+
+    <div style="display:flex;align-items:center;gap:6px;margin-top:16px;padding-top:14px;border-top:1px solid var(--border-light)">
+      <div style="flex:1;height:1px;border-top:2px dashed #BDD4F5"></div>
+      <span style="font-size:11px;color:#0050A0;font-weight:600">Média: 53</span>
+      <div style="flex:1;height:1px;border-top:2px dashed #BDD4F5"></div>
+    </div>
+  </div>
+  <p style="font-size:11px;color:var(--text-light);margin-top:8px">* Exemplo ilustrativo.</p>
+</div>
+
+<!-- 4. SCORE DE EVOLUÇÃO POR JORNADA -->
+<div class="met-block" style="background:var(--bg)">
+  <div class="met-block-title">📈 Score de evolução por jornada</div>
+  <div class="met-block-sub">O VoC não é pontual — é contínuo. O score de cada jornada é monitorado ao longo do tempo para evidenciar a evolução e o impacto real das ações de melhoria.</div>
+
+  <div style="border:1px solid var(--border);border-radius:12px;background:var(--white);padding:20px 24px">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+      <span style="font-size:12px;font-weight:600;color:var(--text)">Evolução do NPS — Jornada de Implantação</span>
+      <div style="display:flex;gap:12px;font-size:11px">
+        <span style="display:flex;align-items:center;gap:4px"><span style="width:12px;height:2px;background:#0050A0;display:inline-block;border-radius:2px"></span>NPS</span>
+        <span style="display:flex;align-items:center;gap:4px"><span style="width:12px;height:2px;background:#00C177;display:inline-block;border-radius:2px;border-top:2px dashed #00C177"></span>Meta</span>
+      </div>
+    </div>
+
+    <div class="score-chart">
+      <svg viewBox="0 0 560 110" preserveAspectRatio="none">
+        <!-- grade horizontal -->
+        <line x1="0" y1="10" x2="560" y2="10" stroke="#F0EDE6" stroke-width="1"/>
+        <line x1="0" y1="40" x2="560" y2="40" stroke="#F0EDE6" stroke-width="1"/>
+        <line x1="0" y1="70" x2="560" y2="70" stroke="#F0EDE6" stroke-width="1"/>
+        <line x1="0" y1="100" x2="560" y2="100" stroke="#F0EDE6" stroke-width="1"/>
+        <!-- labels eixo y -->
+        <text x="0" y="13" font-size="8" fill="#9A9A9A">80</text>
+        <text x="0" y="43" font-size="8" fill="#9A9A9A">60</text>
+        <text x="0" y="73" font-size="8" fill="#9A9A9A">40</text>
+        <text x="0" y="103" font-size="8" fill="#9A9A9A">20</text>
+        <!-- linha meta -->
+        <line x1="16" y1="25" x2="544" y2="25" stroke="#00C177" stroke-width="1.5" stroke-dasharray="5 4"/>
+        <text x="548" y="28" font-size="8" fill="#00956A">70</text>
+        <!-- linha NPS -->
+        <polyline points="16,100 112,90 208,76 304,62 400,46 496,35" fill="none" stroke="#0050A0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- área -->
+        <polygon points="16,100 112,90 208,76 304,62 400,46 496,35 496,110 16,110" fill="#0050A0" opacity="0.06"/>
+        <!-- pontos -->
+        <circle cx="16" cy="100" r="4" fill="white" stroke="#0050A0" stroke-width="2"/>
+        <circle cx="112" cy="90" r="4" fill="white" stroke="#0050A0" stroke-width="2"/>
+        <circle cx="208" cy="76" r="4" fill="white" stroke="#0050A0" stroke-width="2"/>
+        <circle cx="304" cy="62" r="4" fill="white" stroke="#0050A0" stroke-width="2"/>
+        <circle cx="400" cy="46" r="4" fill="white" stroke="#0050A0" stroke-width="2"/>
+        <circle cx="496" cy="35" r="4" fill="#0050A0" stroke="#0050A0" stroke-width="2"/>
+        <!-- valores -->
+        <text x="10" y="96" font-size="8" fill="#0050A0" font-weight="700">28</text>
+        <text x="106" y="86" font-size="8" fill="#0050A0" font-weight="700">32</text>
+        <text x="202" y="72" font-size="8" fill="#0050A0" font-weight="700">40</text>
+        <text x="298" y="58" font-size="8" fill="#0050A0" font-weight="700">49</text>
+        <text x="394" y="42" font-size="8" fill="#0050A0" font-weight="700">57</text>
+        <text x="490" y="31" font-size="8" fill="#0050A0" font-weight="700">64</text>
+      </svg>
+    </div>
+    <div class="score-period">
+      <span>Jan</span><span>Fev</span><span>Mar</span><span>Abr</span><span>Mai</span><span>Jun</span>
+    </div>
+  </div>
+  <p style="font-size:11px;color:var(--text-light);margin-top:8px">* Exemplo ilustrativo. A meta de NPS 70 é referência para o programa.</p>
+</div>
+
+<script>
+const npsData = [
+  { area:'Implantação', before:28, after:54, bdesc:'Alta fricção no processo. Clientes internos frustrados com falta de visibilidade do status.', adesc:'Após automação de status e comunicação proativa, satisfação subiu significativamente.' },
+  { area:'Tsuru',       before:42, after:65, bdesc:'Dificuldade de diagnóstico em falhas. Documentação dispersa gerava alto tempo de resolução.', adesc:'Centralização da documentação e guias de troubleshooting reduziram o esforço percebido.' },
+  { area:'Redes',       before:35, after:58, bdesc:'Falta de retorno pós-entrega. Clientes não sabiam se o serviço havia sido configurado corretamente.', adesc:'Criação de checklist de entrega e comunicação ativa reduziram reabertura de chamados.' },
+  { area:'OSS',         before:51, after:68, bdesc:'Integrações manuais geravam retrabalho. Processo funcional mas com fricção nas exceções.', adesc:'Automação dos principais pontos de integração eliminou etapas manuais recorrentes.' }
+];
+
+function updateNPS() {
+  const idx = parseInt(document.getElementById('nps-select').value);
+  const d = npsData[idx];
+  document.getElementById('nps-before-val').textContent = d.before;
+  document.getElementById('nps-after-val').textContent = d.after;
+  document.getElementById('nps-before-bar').style.width = d.before + '%';
+  document.getElementById('nps-after-bar').style.width = d.after + '%';
+  document.getElementById('nps-before-desc').textContent = d.bdesc;
+  document.getElementById('nps-after-desc').textContent = d.adesc;
+  document.getElementById('nps-delta').textContent = '↑ +' + (d.after - d.before) + ' pontos';
+}
+</script>
+</div>
+
+<!-- ══════════════════════════════ FOUNDATION ══════════════════════════════ -->
+<div class="page-section" id="sec-foundation">
+<style>
+.found-band {
+  background: linear-gradient(135deg, #003D7A 0%, #0050A0 60%, #0066CC 100%);
+  color:white; padding:40px 60px 36px; position:relative; overflow:hidden;
+}
+.found-band::after { content:''; position:absolute; right:-40px; bottom:-60px; width:220px; height:220px; border-radius:50%; background:rgba(0,193,119,0.1); }
+.found-band h2 { font-family:'Playfair Display',serif; font-size:28px; font-weight:900; letter-spacing:-0.02em; margin-bottom:8px; }
+.found-band p { font-size:14px; opacity:.85; max-width:520px; line-height:1.7; font-weight:300; }
+.found-badge { display:inline-flex; align-items:center; gap:6px; background:rgba(0,193,119,0.2); border:1px solid rgba(0,193,119,0.35); color:#00C177; font-size:11px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; padding:4px 13px; border-radius:100px; margin-bottom:18px; }
+
+.found-block { padding:40px 60px; border-bottom:1px solid var(--border); }
+.found-block-title { font-family:'Playfair Display',serif; font-size:19px; font-weight:700; letter-spacing:-0.01em; margin-bottom:4px; }
+.found-block-sub { font-size:13px; color:var(--text-muted); margin-bottom:24px; max-width:580px; line-height:1.65; }
+
+/* FOUNDATION ESTRUTURA */
+.found-layers { display:flex; flex-direction:column; gap:10px; }
+.found-layer {
+  border:1px solid var(--border); border-radius:12px; overflow:hidden;
+  display:grid; grid-template-columns:140px 1fr;
+}
+.found-layer-tag {
+  padding:16px 18px; font-size:12px; font-weight:700;
+  letter-spacing:.06em; text-transform:uppercase;
+  display:flex; align-items:center; gap:8px;
+  border-right:1px solid var(--border);
+}
+.found-layer-body { padding:14px 18px; background:var(--white); }
+.found-layer-title { font-size:13px; font-weight:600; margin-bottom:3px; }
+.found-layer-desc { font-size:12px; color:var(--text-muted); line-height:1.6; }
+.found-pills { display:flex; flex-wrap:wrap; gap:5px; margin-top:8px; }
+.found-pill { font-size:11px; padding:2px 9px; border-radius:100px; background:var(--bg); border:1px solid var(--border); color:var(--text-muted); }
+
+/* 5W2H */
+.w2h-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.w2h-card {
+  border:1px solid var(--border); border-radius:12px; overflow:hidden;
+  cursor:pointer; transition:border-color .2s, box-shadow .2s;
+}
+.w2h-card:hover { border-color:#BDD4F5; box-shadow:0 2px 14px rgba(0,80,160,.07); }
+.w2h-card.active { border-color:#0050A0; box-shadow:0 2px 14px rgba(0,80,160,.1); }
+.w2h-card-header {
+  display:flex; align-items:center; gap:10px;
+  padding:13px 16px; border-bottom:1px solid var(--border);
+}
+.w2h-letter {
+  font-family:'Playfair Display',serif; font-size:22px; font-weight:900;
+  width:36px; height:36px; border-radius:8px;
+  display:flex; align-items:center; justify-content:center; flex-shrink:0;
+}
+.w2h-name { font-size:13px; font-weight:600; }
+.w2h-en { font-size:11px; color:var(--text-muted); margin-top:1px; }
+.w2h-card-body { padding:12px 16px; background:var(--white); font-size:12px; color:var(--text-muted); line-height:1.6; }
+.w2h-example {
+  background:var(--bg); border-radius:8px; padding:10px 14px;
+  font-size:12px; color:var(--text); line-height:1.65; margin-top:10px;
+  border-left:3px solid #BDD4F5;
+}
+.w2h-example strong { color:#003D7A; display:block; font-size:11px; text-transform:uppercase; letter-spacing:.06em; margin-bottom:3px; }
+
+/* PLANO EXEMPLO */
+.plan-table { width:100%; border-collapse:collapse; font-size:13px; }
+.plan-table th { background:#003D7A; color:white; padding:10px 14px; text-align:left; font-size:11px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; }
+.plan-table th:first-child { border-radius:8px 0 0 0; }
+.plan-table th:last-child { border-radius:0 8px 0 0; }
+.plan-table td { padding:11px 14px; border-bottom:1px solid var(--border-light); vertical-align:top; color:var(--text-muted); }
+.plan-table tr:last-child td { border-bottom:none; }
+.plan-table tr:hover td { background:#EEF4FF; }
+.plan-w { font-weight:600; color:#003D7A; font-size:11px; letter-spacing:.06em; text-transform:uppercase; white-space:nowrap; }
+.plan-status { display:inline-flex; align-items:center; gap:4px; padding:2px 8px; border-radius:100px; font-size:11px; font-weight:600; }
+.status-open { background:#FEF2F2; color:#991B1B; }
+.status-prog { background:#FFFBEB; color:#92400E; }
+.status-done { background:#F0FDF4; color:#166534; }
+</style>
+
+<!-- HEADER -->
+<div class="found-band">
+  <div class="found-badge">KR2 · Etapa 04</div>
+  <h2>Foundation & melhoria contínua</h2>
+  <p>Base de dados estruturada e rastreável + plano de acompanhamento das ações com metodologia 5W2H — garantindo que os insights do VoC gerem mudança real.</p>
+</div>
+
+<!-- FOUNDATION DE DADOS -->
+<div class="found-block" style="background:var(--white)">
+  <div class="found-block-title">📁 Foundation de dados</div>
+  <div class="found-block-sub">Todos os dados coletados pelo VoC são consolidados em uma base estruturada e rastreável, organizada em camadas para suportar diferentes tipos de análise e decisão.</div>
+
+  <div class="found-layers">
+    <div class="found-layer">
+      <div class="found-layer-tag" style="background:#EEF4FF;color:#003D7A">
+        <span>🗂️</span> Coleta bruta
+      </div>
+      <div class="found-layer-body">
+        <div class="found-layer-title">Dados de origem — respostas e feedbacks por canal</div>
+        <div class="found-layer-desc">Registros originais de surveys, análise de chamados, bots e entrevistas. Preservados com data, área, jornada e canal de origem para rastreabilidade total.</div>
+        <div class="found-pills">
+          <span class="found-pill">📋 Respostas de surveys</span>
+          <span class="found-pill">🎫 Dados de chamados</span>
+          <span class="found-pill">🤖 Logs de bots</span>
+          <span class="found-pill">🗣️ Notas de entrevistas</span>
+        </div>
+      </div>
+    </div>
+    <div class="found-layer">
+      <div class="found-layer-tag" style="background:#E1F5EE;color:#085041">
+        <span>📊</span> Análise
+      </div>
+      <div class="found-layer-body">
+        <div class="found-layer-title">Scores e rankings — NPS, CSAT, CES por jornada e período</div>
+        <div class="found-layer-desc">Dados processados: scores consolidados por jornada, comparativos entre períodos, ranking de dores priorizado por frequência e impacto.</div>
+        <div class="found-pills">
+          <span class="found-pill">📈 Score por jornada</span>
+          <span class="found-pill">🏆 Ranking de dores</span>
+          <span class="found-pill">🔀 Comparativo por área</span>
+          <span class="found-pill">📅 Série histórica</span>
+        </div>
+      </div>
+    </div>
+    <div class="found-layer">
+      <div class="found-layer-tag" style="background:#EEF4FF;color:#0050A0">
+        <span>⚡</span> Ações
+      </div>
+      <div class="found-layer-body">
+        <div class="found-layer-title">Planos de ação — 5W2H por dor priorizada</div>
+        <div class="found-layer-desc">Registro estruturado de cada ação originada pelo VoC: o quê, por quê, quem, onde, quando, como e quanto. Permite rastrear do insight à entrega.</div>
+        <div class="found-pills">
+          <span class="found-pill">✅ Plano 5W2H</span>
+          <span class="found-pill">👤 Dono da ação</span>
+          <span class="found-pill">📅 Prazo e status</span>
+          <span class="found-pill">📌 Vínculo com a dor</span>
+        </div>
+      </div>
+    </div>
+    <div class="found-layer">
+      <div class="found-layer-tag" style="background:#F0FDF4;color:#166534">
+        <span>✅</span> Resultado
+      </div>
+      <div class="found-layer-body">
+        <div class="found-layer-title">Validação — impacto das ações no score da jornada</div>
+        <div class="found-layer-desc">Após cada ciclo, a base registra o delta de NPS antes e depois das ações. Cria evidência auditável de que o programa gerou melhoria real.</div>
+        <div class="found-pills">
+          <span class="found-pill">📊 Delta de NPS</span>
+          <span class="found-pill">🔍 Evidência de melhoria</span>
+          <span class="found-pill">📋 Relatório executivo</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 5W2H EXPLICADO -->
+<div class="found-block" style="background:var(--bg)">
+  <div class="found-block-title">🧩 Metodologia 5W2H</div>
+  <div class="found-block-sub">Cada dor priorizada no ranking vira um plano de ação estruturado com 7 dimensões. Clique em cada bloco para ver um exemplo aplicado ao contexto do VoC.</div>
+
+  <div class="w2h-grid">
+    <div class="w2h-card active" id="w0" onclick="selectW(0)">
+      <div class="w2h-card-header">
+        <div class="w2h-letter" style="background:#EEF4FF;color:#003D7A">W</div>
+        <div><div class="w2h-name">What — O quê?</div><div class="w2h-en">A ação a ser executada</div></div>
+      </div>
+      <div class="w2h-card-body">Define claramente o que será feito para resolver a dor identificada.</div>
+    </div>
+    <div class="w2h-card" id="w1" onclick="selectW(1)">
+      <div class="w2h-card-header">
+        <div class="w2h-letter" style="background:#E1F5EE;color:#085041">W</div>
+        <div><div class="w2h-name">Why — Por quê?</div><div class="w2h-en">A justificativa da ação</div></div>
+      </div>
+      <div class="w2h-card-body">Conecta a ação à dor identificada pelo VoC e ao impacto esperado.</div>
+    </div>
+    <div class="w2h-card" id="w2" onclick="selectW(2)">
+      <div class="w2h-card-header">
+        <div class="w2h-letter" style="background:#EEF4FF;color:#0050A0">W</div>
+        <div><div class="w2h-name">Who — Quem?</div><div class="w2h-en">O responsável pela execução</div></div>
+      </div>
+      <div class="w2h-card-body">Nome e área do responsável pela entrega. Sem dono, a ação não avança.</div>
+    </div>
+    <div class="w2h-card" id="w3" onclick="selectW(3)">
+      <div class="w2h-card-header">
+        <div class="w2h-letter" style="background:#FFF7ED;color:#92400E">W</div>
+        <div><div class="w2h-name">Where — Onde?</div><div class="w2h-en">O escopo da ação</div></div>
+      </div>
+      <div class="w2h-card-body">Qual jornada, área ou sistema será impactado pela ação.</div>
+    </div>
+    <div class="w2h-card" id="w4" onclick="selectW(4)">
+      <div class="w2h-card-header">
+        <div class="w2h-letter" style="background:#EEF4FF;color:#003D7A">W</div>
+        <div><div class="w2h-name">When — Quando?</div><div class="w2h-en">O prazo de entrega</div></div>
+      </div>
+      <div class="w2h-card-body">Data de início, marcos intermediários e prazo final de conclusão.</div>
+    </div>
+    <div class="w2h-card" id="w5" onclick="selectW(5)">
+      <div class="w2h-card-header">
+        <div class="w2h-letter" style="background:#F0FDF4;color:#166534">H</div>
+        <div><div class="w2h-name">How — Como?</div><div class="w2h-en">O método de execução</div></div>
+      </div>
+      <div class="w2h-card-body">Passo a passo ou abordagem para entregar a ação planejada.</div>
+    </div>
+    <div class="w2h-card" id="w6" onclick="selectW(6)" style="grid-column:1/-1">
+      <div class="w2h-card-header">
+        <div class="w2h-letter" style="background:#FEF2F2;color:#991B1B">H</div>
+        <div><div class="w2h-name">How much — Quanto?</div><div class="w2h-en">O recurso necessário</div></div>
+      </div>
+      <div class="w2h-card-body">Estimativa de esforço (horas/time) ou recurso financeiro necessário para executar a ação.</div>
+    </div>
+  </div>
+
+  <!-- Exemplo dinâmico -->
+  <div id="w2h-example-box" style="margin-top:16px;border:1px solid #BDD4F5;border-radius:12px;background:var(--white);padding:20px 24px">
+    <div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#0050A0;margin-bottom:10px">Exemplo aplicado — Dor: demora no processo de implantação</div>
+    <div id="w2h-ex-content" style="font-size:13px;color:var(--text);line-height:1.7">
+      <strong style="color:#003D7A">O quê:</strong> Criar painel de status em tempo real da jornada de implantação, visível para o cliente interno solicitante e para os times executores.
+    </div>
+  </div>
+</div>
+
+<!-- PLANO 5W2H EXEMPLO -->
+<div class="found-block" style="background:var(--white)">
+  <div class="found-block-title">📋 Plano de acompanhamento — exemplo</div>
+  <div class="found-block-sub">Visão consolidada das ações em andamento, originadas do ranking de dores do VoC, com status de execução rastreável.</div>
+
+  <div style="border:1px solid var(--border);border-radius:12px;overflow:hidden">
+    <table class="plan-table">
+      <thead>
+        <tr>
+          <th>Dimensão</th>
+          <th>Ação 1 — Implantação</th>
+          <th>Ação 2 — Tsuru</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="plan-w">What</span></td>
+          <td>Painel de status em tempo real da jornada de implantação</td>
+          <td>Centralização e atualização da documentação de troubleshooting</td>
+          <td></td>
+        </tr>
+        <tr>
+          <td><span class="plan-w">Why</span></td>
+          <td>NPS 28 — maior dor identificada: falta de visibilidade do processo</td>
+          <td>CSAT 62% — cliente perde tempo buscando informação dispersa</td>
+          <td></td>
+        </tr>
+        <tr>
+          <td><span class="plan-w">Who</span></td>
+          <td>Time de Implantação + FinOps & Qualidade</td>
+          <td>Time Tsuru + Gestão de Qualidade</td>
+          <td></td>
+        </tr>
+        <tr>
+          <td><span class="plan-w">Where</span></td>
+          <td>Jornada de Implantação · Portal interno</td>
+          <td>Jornada Tsuru · Confluence / portal de dev</td>
+          <td></td>
+        </tr>
+        <tr>
+          <td><span class="plan-w">When</span></td>
+          <td>Início: Jun · Entrega: Ago/Q3</td>
+          <td>Início: Jul · Entrega: Set/Q3</td>
+          <td></td>
+        </tr>
+        <tr>
+          <td><span class="plan-w">How</span></td>
+          <td>Integração ITSM + notificações automáticas por e-mail/Teams</td>
+          <td>Mapear docs existentes, centralizar, revisar e publicar com owner</td>
+          <td></td>
+        </tr>
+        <tr>
+          <td><span class="plan-w">How much</span></td>
+          <td>~80h de desenvolvimento + 20h de gestão de projeto</td>
+          <td>~40h de curadoria + 10h de publicação e validação</td>
+          <td></td>
+        </tr>
+        <tr>
+          <td><span class="plan-w">Status</span></td>
+          <td><span class="plan-status status-prog">⏳ Em andamento</span></td>
+          <td><span class="plan-status status-open">🔴 Não iniciado</span></td>
+          <td></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:11px;color:var(--text-light);margin-top:8px">* Exemplo ilustrativo. O plano real será preenchido com as dores identificadas nas coletas.</p>
+
+  <div style="background:#EEF4FF;border:1px solid #BDD4F5;border-radius:10px;padding:14px 18px;margin-top:20px;font-size:13px;color:#003D7A;line-height:1.7">
+    <strong>Marco de entrega do KR2:</strong> Foundation de dados ativa, ao menos 6 jornadas monitoradas, planos 5W2H preenchidos para as top 3 dores e primeiro ritual de revisão realizado até o final de Q3.
+  </div>
+</div>
+
+<script>
+const w2hExamples = [
+  '<strong style="color:#003D7A">O quê:</strong> Criar painel de status em tempo real da jornada de implantação, visível para o cliente interno solicitante e para os times executores.',
+  '<strong style="color:#085041">Por quê:</strong> O NPS da jornada de implantação é 28 — o mais baixo do ranking. A principal queixa é a falta de visibilidade sobre o andamento do processo.',
+  '<strong style="color:#0050A0">Quem:</strong> Responsável: Time de Implantação. Apoio: Gestão de Qualidade (acompanhamento do impacto no VoC).',
+  '<strong style="color:#92400E">Onde:</strong> Jornada de Implantação, especificamente nas etapas de handoff entre times. Portal interno de acompanhamento de serviços.',
+  '<strong style="color:#003D7A">Quando:</strong> Início em junho, com entrega do painel funcional até agosto. Validação do impacto no NPS na próxima rodada de coleta em setembro.',
+  '<strong style="color:#166534">Como:</strong> Integrar o sistema ITSM com notificações automáticas via e-mail e Teams. Criar view de status por solicitação acessível pelo cliente interno sem precisar abrir chamado.',
+  '<strong style="color:#991B1B">Quanto:</strong> Estimativa de 80h de desenvolvimento (time de plataforma) + 20h de gestão e acompanhamento. Sem custo financeiro adicional além do esforço interno.'
+];
+
+const wColors = ['#003D7A','#085041','#0050A0','#92400E','#003D7A','#166534','#991B1B'];
+
+function selectW(idx) {
+  for (let i = 0; i < 7; i++) {
+    document.getElementById('w'+i).classList.toggle('active', i === idx);
+  }
+  document.getElementById('w2h-ex-content').innerHTML = w2hExamples[idx];
+}
+</script>
+</div>
+
+<!-- ══════════════════════════════ PAINEL ══════════════════════════════ -->
+<div class="page-section" id="sec-painel">
+<style>
+.painel-band {
+  background: linear-gradient(135deg, #085041 0%, #0F6E56 60%, #00956A 100%);
+  color:white; padding:40px 60px 36px; position:relative; overflow:hidden;
+}
+.painel-band::after { content:''; position:absolute; right:-40px; bottom:-60px; width:220px; height:220px; border-radius:50%; background:rgba(0,80,160,0.12); }
+.painel-band h2 { font-family:'Playfair Display',serif; font-size:28px; font-weight:900; letter-spacing:-0.02em; margin-bottom:8px; }
+.painel-band p { font-size:14px; opacity:.85; max-width:520px; line-height:1.7; font-weight:300; }
+.painel-badge { display:inline-flex; align-items:center; gap:6px; background:rgba(0,80,160,0.2); border:1px solid rgba(0,80,160,0.35); color:#BDD4F5; font-size:11px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; padding:4px 13px; border-radius:100px; margin-bottom:18px; }
+.painel-block { padding:40px 60px; border-bottom:1px solid var(--border); }
+.painel-block-title { font-family:'Playfair Display',serif; font-size:19px; font-weight:700; letter-spacing:-0.01em; margin-bottom:4px; }
+.painel-block-sub { font-size:13px; color:var(--text-muted); margin-bottom:24px; max-width:580px; line-height:1.65; }
+
+/* MOCKUP DASHBOARD */
+.dash-wrap {
+  background: #0E1117;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid #2A2D35;
+  font-family: 'Inter', sans-serif;
+}
+.dash-header {
+  background: #161B22;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #2A2D35;
+}
+.dash-logo { font-size: 12px; font-weight: 700; color: #00C177; letter-spacing: .1em; text-transform: uppercase; display:flex; align-items:center; gap:8px; }
+.dash-logo span { color: rgba(255,255,255,.5); font-weight:400; }
+.dash-date { font-size: 11px; color: rgba(255,255,255,.4); }
+.dash-kpis { display: grid; grid-template-columns: repeat(4,1fr); gap: 1px; background: #2A2D35; border-bottom: 1px solid #2A2D35; }
+.dash-kpi { background: #161B22; padding: 16px 18px; }
+.dash-kpi-label { font-size: 10px; color: rgba(255,255,255,.4); letter-spacing:.08em; text-transform:uppercase; margin-bottom:6px; }
+.dash-kpi-val { font-size: 26px; font-weight: 700; line-height:1; }
+.dash-kpi-delta { font-size: 11px; margin-top:4px; }
+.dash-body { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: #2A2D35; }
+.dash-card { background: #161B22; padding: 16px 18px; }
+.dash-card-full { grid-column: 1/-1; }
+.dash-card-title { font-size: 11px; font-weight:600; color:rgba(255,255,255,.5); letter-spacing:.08em; text-transform:uppercase; margin-bottom:14px; }
+
+/* Mini ranking */
+.mini-rank { display:flex; flex-direction:column; gap:8px; }
+.mini-rank-row { display:grid; grid-template-columns: 20px 1fr 44px; gap:8px; align-items:center; }
+.mini-rank-pos { font-size:11px; font-weight:700; color:rgba(255,255,255,.3); text-align:center; }
+.mini-rank-label { font-size:11px; color:rgba(255,255,255,.7); }
+.mini-rank-bar-wrap { height:4px; border-radius:2px; background:rgba(255,255,255,.08); margin-top:3px; }
+.mini-rank-bar { height:4px; border-radius:2px; }
+.mini-rank-score { font-size:11px; font-weight:600; text-align:right; white-space:nowrap; }
+
+/* Mini line chart */
+.mini-chart { position:relative; height:80px; }
+.mini-chart svg { width:100%; height:100%; overflow:visible; }
+
+/* Mini compare bars */
+.mini-comp { display:flex; flex-direction:column; gap:8px; }
+.mini-comp-row { display:grid; grid-template-columns:110px 1fr 32px; gap:8px; align-items:center; }
+.mini-comp-label { font-size:10px; color:rgba(255,255,255,.5); text-align:right; }
+.mini-comp-track { height:8px; border-radius:4px; background:rgba(255,255,255,.08); }
+.mini-comp-fill { height:100%; border-radius:4px; }
+.mini-comp-val { font-size:11px; font-weight:600; }
+
+/* Ações 5W2H mini */
+.mini-acoes { display:flex; flex-direction:column; gap:6px; }
+.mini-acao { background:rgba(255,255,255,.04); border-radius:8px; padding:10px 12px; display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.mini-acao-text { font-size:11px; color:rgba(255,255,255,.7); flex:1; }
+.mini-acao-area { font-size:10px; color:rgba(255,255,255,.3); }
+.mini-status { font-size:10px; font-weight:600; padding:2px 8px; border-radius:100px; white-space:nowrap; }
+.s-open { background:rgba(239,68,68,.15); color:#FCA5A5; }
+.s-prog { background:rgba(245,158,11,.15); color:#FCD34D; }
+.s-done { background:rgba(0,193,119,.15); color:#6EE7B7; }
+</style>
+
+<div class="painel-band">
+  <div class="painel-badge">KR3 — Painel Único</div>
+  <h2>Painel único operacional</h2>
+  <p>Um dashboard estratégico consolidando todos os dados do VoC — satisfação por jornada, ranking de dores, evolução de NPS e status das ações — para que a liderança tome decisões com dados.</p>
+</div>
+
+<!-- O QUE É -->
+<div class="painel-block" style="background:var(--white)">
+  <div class="painel-block-title">📺 O que é o Painel Único</div>
+  <div class="painel-block-sub">É o dashboard estratégico do programa VoC. Reúne em uma única tela todas as informações que a liderança precisa para entender a saúde da experiência do cliente interno e decidir onde agir.</div>
+
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:28px">
+    <div class="bloco" style="padding:18px;text-align:center">
+      <div style="font-size:28px;margin-bottom:8px">🎯</div>
+      <div style="font-size:13px;font-weight:600;margin-bottom:4px">Decisão com dados</div>
+      <div style="font-size:12px;color:var(--text-muted)">Substitui opiniões por scores objetivos nas reuniões de gestão</div>
+    </div>
+    <div class="bloco" style="padding:18px;text-align:center">
+      <div style="font-size:28px;margin-bottom:8px">📊</div>
+      <div style="font-size:13px;font-weight:600;margin-bottom:4px">Visão consolidada</div>
+      <div style="font-size:12px;color:var(--text-muted)">Todas as jornadas, áreas e ações em uma única tela atualizada</div>
+    </div>
+    <div class="bloco" style="padding:18px;text-align:center">
+      <div style="font-size:28px;margin-bottom:8px">🔄</div>
+      <div style="font-size:13px;font-weight:600;margin-bottom:4px">Melhoria rastreável</div>
+      <div style="font-size:12px;color:var(--text-muted)">Evolução do NPS e status das ações visíveis a cada ciclo</div>
+    </div>
+  </div>
+
+  <!-- MOCKUP DASHBOARD -->
+  <p style="font-size:12px;color:var(--text-muted);margin-bottom:12px;font-weight:500">Exemplo de como o painel ficaria:</p>
+  <div class="dash-wrap">
+    <!-- Header -->
+    <div class="dash-header">
+      <div class="dash-logo">
+        <span style="width:8px;height:8px;border-radius:50%;background:#00C177;display:inline-block"></span>
+        VoC Dashboard <span>· Core Infra & Telecom</span>
+      </div>
+      <div class="dash-date">Atualizado em Maio/2026 · Ciclo Q2</div>
+    </div>
+
+    <!-- KPIs topo -->
+    <div class="dash-kpis">
+      <div class="dash-kpi">
+        <div class="dash-kpi-label">NPS Geral</div>
+        <div class="dash-kpi-val" style="color:#00C177">53</div>
+        <div class="dash-kpi-delta" style="color:#6EE7B7">↑ +12 vs ciclo anterior</div>
+      </div>
+      <div class="dash-kpi">
+        <div class="dash-kpi-label">Jornadas monitoradas</div>
+        <div class="dash-kpi-val" style="color:#60A5FA">6</div>
+        <div class="dash-kpi-delta" style="color:rgba(255,255,255,.3)">Implantação, Redes, Tsuru…</div>
+      </div>
+      <div class="dash-kpi">
+        <div class="dash-kpi-label">Dores críticas abertas</div>
+        <div class="dash-kpi-val" style="color:#FCA5A5">3</div>
+        <div class="dash-kpi-delta" style="color:#FCA5A5">↓ 2 resolvidas no ciclo</div>
+      </div>
+      <div class="dash-kpi">
+        <div class="dash-kpi-label">Ações concluídas</div>
+        <div class="dash-kpi-val" style="color:#FCD34D">67%</div>
+        <div class="dash-kpi-delta" style="color:rgba(255,255,255,.3)">4 de 6 ações do plano</div>
+      </div>
+    </div>
+
+    <!-- Body -->
+    <div class="dash-body">
+      <!-- Ranking de dores -->
+      <div class="dash-card">
+        <div class="dash-card-title">🏆 Ranking de dores</div>
+        <div class="mini-rank">
+          <div class="mini-rank-row">
+            <div class="mini-rank-pos">1°</div>
+            <div>
+              <div class="mini-rank-label">Implantação: tempo entre etapas</div>
+              <div class="mini-rank-bar-wrap"><div class="mini-rank-bar" style="width:90%;background:#EF4444"></div></div>
+            </div>
+            <div class="mini-rank-score" style="color:#FCA5A5">NPS 28</div>
+          </div>
+          <div class="mini-rank-row">
+            <div class="mini-rank-pos">2°</div>
+            <div>
+              <div class="mini-rank-label">Tsuru: documentação dispersa</div>
+              <div class="mini-rank-bar-wrap"><div class="mini-rank-bar" style="width:65%;background:#F59E0B"></div></div>
+            </div>
+            <div class="mini-rank-score" style="color:#FCD34D">62%</div>
+          </div>
+          <div class="mini-rank-row">
+            <div class="mini-rank-pos">3°</div>
+            <div>
+              <div class="mini-rank-label">Redes: sem acompanhamento</div>
+              <div class="mini-rank-bar-wrap"><div class="mini-rank-bar" style="width:52%;background:#F59E0B"></div></div>
+            </div>
+            <div class="mini-rank-score" style="color:#FCD34D">CES 3.2</div>
+          </div>
+          <div class="mini-rank-row">
+            <div class="mini-rank-pos">4°</div>
+            <div>
+              <div class="mini-rank-label">OSS: integrações manuais</div>
+              <div class="mini-rank-bar-wrap"><div class="mini-rank-bar" style="width:30%;background:#00C177"></div></div>
+            </div>
+            <div class="mini-rank-score" style="color:#6EE7B7">NPS 51</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Comparativo entre áreas -->
+      <div class="dash-card">
+        <div class="dash-card-title">🔀 NPS por gerência</div>
+        <div class="mini-comp">
+          <div class="mini-comp-row">
+            <div class="mini-comp-label">Cloud & Plataformas</div>
+            <div class="mini-comp-track"><div class="mini-comp-fill" style="width:62%;background:#60A5FA"></div></div>
+            <div class="mini-comp-val" style="color:#60A5FA">62</div>
+          </div>
+          <div class="mini-comp-row">
+            <div class="mini-comp-label">Infra & Serviços</div>
+            <div class="mini-comp-track"><div class="mini-comp-fill" style="width:44%;background:#FCD34D"></div></div>
+            <div class="mini-comp-val" style="color:#FCD34D">44</div>
+          </div>
+          <div class="mini-comp-row">
+            <div class="mini-comp-label">Redes & Backbone</div>
+            <div class="mini-comp-track"><div class="mini-comp-fill" style="width:38%;background:#FCA5A5"></div></div>
+            <div class="mini-comp-val" style="color:#FCA5A5">38</div>
+          </div>
+          <div class="mini-comp-row">
+            <div class="mini-comp-label">FinOps & Qualidade</div>
+            <div class="mini-comp-track"><div class="mini-comp-fill" style="width:71%;background:#6EE7B7"></div></div>
+            <div class="mini-comp-val" style="color:#6EE7B7">71</div>
+          </div>
+          <div style="border-top:1px solid #2A2D35;margin-top:4px;padding-top:8px">
+            <div class="mini-comp-row">
+              <div class="mini-comp-label" style="color:rgba(255,255,255,.6);font-weight:600">Média geral</div>
+              <div class="mini-comp-track"><div class="mini-comp-fill" style="width:53%;background:#A78BFA"></div></div>
+              <div class="mini-comp-val" style="color:#A78BFA">53</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Evolução NPS -->
+      <div class="dash-card">
+        <div class="dash-card-title">📈 Evolução NPS — Implantação</div>
+        <div class="mini-chart">
+          <svg viewBox="0 0 240 80" preserveAspectRatio="none">
+            <line x1="0" y1="16" x2="240" y2="16" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+            <line x1="0" y1="40" x2="240" y2="40" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+            <line x1="0" y1="64" x2="240" y2="64" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+            <!-- Meta -->
+            <line x1="0" y1="8" x2="240" y2="8" stroke="#00C177" stroke-width="1" stroke-dasharray="4 3" opacity=".4"/>
+            <text x="200" y="6" font-size="7" fill="#00C177" opacity=".6">meta 70</text>
+            <!-- Área -->
+            <polygon points="6,72 54,66 102,54 150,42 198,30 234,22 234,80 6,80" fill="#0050A0" opacity=".15"/>
+            <!-- Linha -->
+            <polyline points="6,72 54,66 102,54 150,42 198,30 234,22" fill="none" stroke="#60A5FA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Pontos -->
+            <circle cx="6" cy="72" r="3" fill="#161B22" stroke="#60A5FA" stroke-width="1.5"/>
+            <circle cx="54" cy="66" r="3" fill="#161B22" stroke="#60A5FA" stroke-width="1.5"/>
+            <circle cx="102" cy="54" r="3" fill="#161B22" stroke="#60A5FA" stroke-width="1.5"/>
+            <circle cx="150" cy="42" r="3" fill="#161B22" stroke="#60A5FA" stroke-width="1.5"/>
+            <circle cx="198" cy="30" r="3" fill="#161B22" stroke="#60A5FA" stroke-width="1.5"/>
+            <circle cx="234" cy="22" r="3.5" fill="#60A5FA" stroke="#60A5FA" stroke-width="1.5"/>
+            <!-- Labels -->
+            <text x="3" y="80" font-size="7" fill="rgba(255,255,255,.3)">Jan</text>
+            <text x="48" y="80" font-size="7" fill="rgba(255,255,255,.3)">Fev</text>
+            <text x="96" y="80" font-size="7" fill="rgba(255,255,255,.3)">Mar</text>
+            <text x="144" y="80" font-size="7" fill="rgba(255,255,255,.3)">Abr</text>
+            <text x="192" y="80" font-size="7" fill="rgba(255,255,255,.3)">Mai</text>
+            <text x="228" y="80" font-size="7" fill="rgba(255,255,255,.3)">Jun</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Status ações -->
+      <div class="dash-card">
+        <div class="dash-card-title">✅ Status das ações (5W2H)</div>
+        <div class="mini-acoes">
+          <div class="mini-acao">
+            <div>
+              <div class="mini-acao-text">Painel de status em tempo real da implantação</div>
+              <div class="mini-acao-area">Jornada Implantação</div>
+            </div>
+            <span class="mini-status s-prog">⏳ Em andamento</span>
+          </div>
+          <div class="mini-acao">
+            <div>
+              <div class="mini-acao-text">Centralização da documentação Tsuru</div>
+              <div class="mini-acao-area">Jornada Tsuru</div>
+            </div>
+            <span class="mini-status s-open">🔴 Não iniciado</span>
+          </div>
+          <div class="mini-acao">
+            <div>
+              <div class="mini-acao-text">Checklist de entrega pós-configuração</div>
+              <div class="mini-acao-area">Jornada Redes</div>
+            </div>
+            <span class="mini-status s-done">✅ Concluído</span>
+          </div>
+          <div class="mini-acao">
+            <div>
+              <div class="mini-acao-text">Automação integração OSS–BSS</div>
+              <div class="mini-acao-area">Jornada OSS</div>
+            </div>
+            <span class="mini-status s-done">✅ Concluído</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p style="font-size:11px;color:var(--text-light);margin-top:10px">* Mockup ilustrativo do painel estratégico. Dados reais serão gerados pelo programa VoC.</p>
+</div>
+</div>
+
+<!-- ══════════════════════════════ KPIs ══════════════════════════════ -->
+<div class="page-section" id="sec-kpis">
+  <div class="content-wrap">
+    <div class="section-eyebrow"><span class="etapa-badge">KR3 · Etapa 01</span><div class="etapa-divider"></div></div>
+    <h2 class="content-title">O que o painel vai mostrar</h2>
+    <p class="content-intro">O painel é composto por blocos de visualização alimentados pela Foundation de dados do VoC. Cada bloco responde uma pergunta estratégica que a liderança precisa responder nos rituais de gestão.</p>
+
+    <div class="blocos">
+      <div class="bloco">
+        <div class="bloco-num">BLOCO 1</div>
+        <div class="bloco-title" style="margin-bottom:8px">NPS consolidado por jornada</div>
+        <p class="bloco-desc">Score de satisfação de cada jornada monitorada — Implantação, Redes, Backbone, Tsuru, kaaS, OSS. Responde: <em>"Onde estamos com a satisfação do cliente interno?"</em></p>
+      </div>
+      <div class="bloco">
+        <div class="bloco-num">BLOCO 2</div>
+        <div class="bloco-title" style="margin-bottom:8px">Ranking de dores priorizado</div>
+        <p class="bloco-desc">Lista das principais dores identificadas no ciclo atual, ordenadas por frequência e impacto. Responde: <em>"Onde estão os maiores problemas e o que atacar primeiro?"</em></p>
+      </div>
+      <div class="bloco">
+        <div class="bloco-num">BLOCO 3</div>
+        <div class="bloco-title" style="margin-bottom:8px">Evolução do NPS por jornada</div>
+        <p class="bloco-desc">Série histórica mostrando a trajetória do score ao longo dos ciclos. Responde: <em>"Estamos melhorando? As ações tomadas geraram impacto?"</em></p>
+      </div>
+      <div class="bloco">
+        <div class="bloco-num">BLOCO 4</div>
+        <div class="bloco-title" style="margin-bottom:8px">Comparativo entre gerências</div>
+        <p class="bloco-desc">NPS médio por gerência no período, com indicação de quem está acima ou abaixo da média. Responde: <em>"Quais áreas precisam de mais atenção?"</em></p>
+      </div>
+      <div class="bloco">
+        <div class="bloco-num">BLOCO 5</div>
+        <div class="bloco-title" style="margin-bottom:8px">Status das ações 5W2H</div>
+        <p class="bloco-desc">Visão do andamento de cada plano de ação originado pelo VoC: concluído, em andamento ou não iniciado. Responde: <em>"Estamos executando o que planejamos?"</em></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════ INTEGRAÇÃO → CONSTRUÇÃO ══════════════════════════════ -->
+<div class="page-section" id="sec-integracao">
+  <div class="content-wrap">
+    <div class="section-eyebrow"><span class="etapa-badge">KR3 · Etapa 02</span><div class="etapa-divider"></div></div>
+    <h2 class="content-title">Construção do painel</h2>
+    <p class="content-intro">Com a Foundation de dados do VoC estruturada, o painel é construído a partir dessas informações — sem dependência de outros times. A fonte de dados é o próprio programa VoC.</p>
+
+    <div class="blocos">
+      <div class="bloco">
+        <div class="bloco-top">
+          <div><div class="bloco-num">FONTE</div><div class="bloco-title">Foundation VoC como única fonte de dados</div></div>
+          <span class="bloco-period">Jun / Jul · Q3</span>
+        </div>
+        <p class="bloco-desc">Todos os dados do painel vêm da Foundation estruturada na Etapa 04 do KR2: respostas de surveys, scores NPS/CSAT/CES, ranking de dores e planos de ação. O painel é a camada de visualização dessa base.</p>
+        <div class="outputs">
+          <span class="output">📁 Foundation VoC como fonte</span>
+          <span class="output">🔄 Atualização a cada ciclo</span>
+          <span class="output">📊 Dados rastreáveis e auditáveis</span>
+        </div>
+      </div>
+      <div class="bloco">
+        <div class="bloco-top">
+          <div><div class="bloco-num">FERRAMENTA</div><div class="bloco-title">Escolha da ferramenta de visualização</div></div>
+          <span class="bloco-period">Jun · Q2</span>
+        </div>
+        <p class="bloco-desc">Definir em qual ferramenta o painel será construído — Power BI, Looker Studio, Grafana, Tableau ou outra disponível na Globo. O critério é acessibilidade para a liderança e facilidade de atualização.</p>
+        <div class="outputs">
+          <span class="output">🛠️ Ferramenta definida</span>
+          <span class="output">👤 Dono do painel</span>
+          <span class="output">📐 Layout aprovado</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════ RITUAIS ══════════════════════════════ -->
+<div class="page-section" id="sec-rituais">
+  <div class="content-wrap">
+    <div class="section-eyebrow"><span class="etapa-badge">KR3 · Etapa 03</span><div class="etapa-divider"></div></div>
+    <h2 class="content-title">Rituais de gestão &amp; institucionalização</h2>
+    <p class="content-intro">Definir rituais recorrentes onde o painel é usado ativamente e coletar evidências de uso comprovado parte crítica da entrega do KR3.</p>
+
+    <div class="callout">
+      <strong>Atenção:</strong> O KR exige uso recorrente <em>comprovado</em> em rituais de gestão. Isso significa que os rituais precisam ser criados junto com o painel não depois. A evidência de uso é parte da entrega.
+    </div>
+
+    <div class="blocos">
+      <div class="bloco">
+        <div class="bloco-top">
+          <div><div class="bloco-num">RITUAL</div><div class="bloco-title">Review operacional semanal/quinzenal</div></div>
+          <span class="bloco-period">Ago / Set · Q3</span>
+        </div>
+        <p class="bloco-desc">Reunião recorrente (semanal ou quinzenal) onde o painel é a fonte central de dados. A liderança revisa os KPIs, identifica desvios e define ações. O painel substitui apresentações manuais.</p>
+        <div class="outputs">
+          <span class="output">📆 Ritual de gestão ativo</span>
+          <span class="output">📸 Print/gravação como evidência</span>
+          <span class="output">📋 Ata com decisões baseadas no painel</span>
+        </div>
+      </div>
+      <div class="bloco">
+        <div class="bloco-top">
+          <div><div class="bloco-num">ENTREGÁVEL FINAL</div><div class="bloco-title">Painel institucionalizado</div></div>
+          <span class="bloco-period">Set · Q3</span>
+        </div>
+        <p class="bloco-desc">O painel é reconhecido como ferramenta oficial da área, com dono definido, processo de atualização de KPIs documentado e ao menos 4 semanas de uso comprovado antes do fechamento do Q3.</p>
+        <div class="outputs">
+          <span class="output">🏛️ Painel institucionalizado</span>
+          <span class="output">👤 Dono do painel definido</span>
+          <span class="output">📁 Documentação de processo</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════ SEQUÊNCIA ══════════════════════════════ -->
+
+<!-- BOTTOM NAV -->
+<div class="bottom-nav" id="bottomNav">
+  <a class="btn-nav hidden" id="btnPrev" href="#" onclick="navPrev();return false">← Anterior</a>
+  <span style="font-size:12px;color:var(--text-light)" id="navLabel">Início</span>
+  <a class="btn-nav primary" id="btnNext" href="#" onclick="navNext();return false">Próximo →</a>
+</div>
+
+</main>
+
+<footer>
+  <div class="footer-logo">
+    <div class="dot"></div>
+  </div>
+  <div><strong>Globo Telecomunicações</strong> · Core Infra Telecom</div>
+  <div style="margin-top:4px">Meta 4 FinOps & Gestão de Qualidade · <strong>Felipe</strong> · Peso 20%</div>
+</footer>
+
+<script>
+const PAGES = [
+  { id: 'inicio',      sl: 'sl-inicio',      label: 'Início',                      nav: 'Início' },
+  { id: 'meta',        sl: 'sl-meta',        label: 'Meta 4 Resumo',             nav: 'Meta 4' },
+  { id: 'voc',         sl: 'sl-voc',         label: 'O que é o VoC?',              nav: 'Introdução VoC' },
+  { id: 'jornadas',    sl: 'sl-jornadas',    label: 'KR2 · Etapa 01 Jornadas',   nav: 'Jornadas' },
+  { id: 'metodologia', sl: 'sl-metodologia', label: 'KR2 · Etapa 02 Coleta',     nav: 'Metodologia' },
+  { id: 'metricas',    sl: 'sl-metricas',    label: 'KR2 · Etapa 03 Métricas',   nav: 'Métricas' },
+  { id: 'foundation',  sl: 'sl-foundation',  label: 'KR2 · Etapa 04 Foundation', nav: 'Foundation' },
+  { id: 'painel',      sl: 'sl-painel',      label: 'KR3 Painel Único',           nav: 'Painel Único' },
+  { id: 'kpis',        sl: 'sl-kpis',        label: 'KR3 · Etapa 01 KPIs',       nav: 'Os 10 KPIs' },
+  { id: 'integracao',  sl: 'sl-integracao',  label: 'KR3 · Etapa 02 Integração', nav: 'Integração' },
+  { id: 'rituais',     sl: 'sl-rituais',     label: 'KR3 · Etapa 03 Rituais',    nav: 'Rituais' },
+];
+
+let current = 0;
+
+function goTo(id) {
+  const idx = PAGES.findIndex(p => p.id === id);
+  if (idx === -1) return;
+  current = idx;
+  render();
+  window.scrollTo(0, 0);
+}
+
+function navNext() { if (current < PAGES.length - 1) { current++; render(); window.scrollTo(0,0); } }
+function navPrev() { if (current > 0) { current--; render(); window.scrollTo(0,0); } }
+
+function render() {
+  // sections
+  document.querySelectorAll('.page-section').forEach(s => s.classList.remove('visible'));
+  document.getElementById('sec-' + PAGES[current].id).classList.add('visible');
+
+  // sidebar
+  document.querySelectorAll('.sidebar-link').forEach(s => s.classList.remove('active'));
+  const sl = document.getElementById(PAGES[current].sl);
+  if (sl) sl.classList.add('active');
+
+  // header nav
+  document.querySelectorAll('.header-nav a').forEach(a => a.classList.remove('active'));
+  const id = PAGES[current].id;
+  if (id === 'inicio' || id === 'meta') document.querySelector('.header-nav a:nth-child(1)').classList.add('active');
+  else if (['voc','jornadas','metodologia','metricas','foundation'].includes(id)) document.querySelector('.header-nav a:nth-child(2)').classList.add('active');
+  else document.querySelector('.header-nav a:nth-child(3)').classList.add('active');
+
+  // progress
+  const pct = Math.round(((current + 1) / PAGES.length) * 100);
+  document.getElementById('progressFill').style.width = pct + '%';
+
+  // nav label
+  document.getElementById('navLabel').textContent = PAGES[current].label;
+
+  // buttons
+  const prev = document.getElementById('btnPrev');
+  const next = document.getElementById('btnNext');
+  prev.classList.toggle('hidden', current === 0);
+  if (current === PAGES.length - 1) {
+    next.textContent = '✓ Concluído';
+    next.style.background = '#16a34a';
+    next.onclick = function(e) { e.preventDefault(); goTo('inicio'); };
+  } else {
+    next.textContent = 'Próximo →';
+    next.style.background = '';
+    next.onclick = function(e) { e.preventDefault(); navNext(); };
+  }
+}
+
+render();
+</script>
+</body>
+</html>
